@@ -1,4 +1,4 @@
-import { errorMessage, successMessage } from "../../config/errohandler/errorhandler.js";
+import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
 import { getMyProfileService } from "./user.service.js";
 
 export const getMyProfile = async (req,res) => {

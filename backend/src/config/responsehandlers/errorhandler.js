@@ -12,3 +12,4 @@ export const successMessage=(res,status,success,data,message)=>{
       message
     })
 }
+

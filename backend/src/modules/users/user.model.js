@@ -15,6 +15,10 @@ const userSchema = new mongoose.Schema({
    type:String,
    required:true
   },
+
+  forgotCode:{
+    type:String
+  }
 });
 
 export const User=new mongoose.model("User",userSchema)

@@ -1,9 +1,9 @@
 import { validateRegisterUser } from "./auth.validation.js";
 import { getRefreshTokenService, loginUserService, registerUserService } from "./auth.service.js";
-import { errorMessage, successMessage } from "../../config/errohandler/errorhandler.js";
 import { verifyJwt } from "../../config/jwt/jwt.js";
 import { User } from "../users/user.model.js";
 import sendEmail from "../../config/email.service.js";
+import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -14,17 +14,10 @@ export const registerUser = async (req, res) => {
     if (isvalidate) {
       const register = await registerUserService(req.body);
 
-      return res.status(200).json({
-        success: true,
-        data: register,
-        message: "Thanks for registering",
-      });
+      return successMessage(res, 200, true, register, "Thanks for registering With Us");
     }
   } catch (error) {
-    return res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    return errorMessage(res, 400, false, error.message);
   }
 };
 
@@ -42,18 +35,10 @@ export const loginUser = async (req, res) => {
     }
 
     if (loginUser) {
-      return res.status(200).json({
-        success: true,
-        data: loginuser.user,
-        token: loginuser.token,
-        message: "You have been successfully LoggedIn",
-      });
+      return successMessage(res, 200, true, loginuser.user, loginuser.token, "You have been successfully LoggedIn");
     }
   } catch (error) {
-    return res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    return errorMessage(res, 400, false, error.message);
   }
 };
 
@@ -84,7 +69,11 @@ export const forgotPassword = async (req, res) => {
     const queryemail = email.toLowerCase();
     const isemailExist = await User.findOne({ email });
     if (isemailExist) {
-      sendEmail(email);
+      const code = 94141;
+      console.log("isemailexist", isemailExist);
+      isemailExist.forgotCode(code);
+      await User.save();
+      sendEmail(code);
       return successMessage(res, 200, true, isemailExist, "Verification email has been to this email");
     }
     if (!isemailExist) {
