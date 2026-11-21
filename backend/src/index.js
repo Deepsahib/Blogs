@@ -3,11 +3,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 import cors from 'cors'
 import env from './config/env.js';
-import { authRoutes } from './modules/auth/auth.routes.js';
 import { connectDB } from './config/db.js';
-import { blogroutes } from './modules/blog/blog.routes.js';
 import { indexRoutes } from './routes/index.routes.js';
 import cookieParser from 'cookie-parser';
+
 
 const app=express();
 app.use(express.json())

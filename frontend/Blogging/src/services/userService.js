@@ -19,6 +19,15 @@ export const getUserProfileService = async () => {
 
 export const resetPasswordService = async (email) => {
   const response = await api.post("api/v1/auth/forgot-password", { email: email });
-
   return response;
+};
+
+export const checkResetPasswordService = async (token) => {
+  const response = await api.post(`api/v1/auth/reset-password/${token}`);
+  return response.data;
+};
+
+export const sendResestPasswordService = async (data) => {
+  const response = await api.post("api/v1/auth/resetPasswords", data);
+  return response.data;
 };

@@ -11,11 +11,12 @@ const requiredenv = [
   "IMAGE_KIT_PUBLIC",
   "IMAGE_KIT_PRIVATE",
   "IMAGE_KIT_URL",
+  "GEMINI_API_KEY"
 ];
 
 requiredenv.forEach((a) => {
   if (!process.env[a]) {
-    throw new Error(`Missing env variable${key}`);
+    throw new Error(`Missing env variable${a}`);
   }
 });
 
@@ -29,4 +30,5 @@ export default {
   imagekitprivate: process.env.IMAGE_KIT_PRIVATE,
   imagekitpublic: process.env.IMAGE_KIT_PUBLIC,
   imagekiturl: process.env.IMAGE_KIT_URL,
+  geminiApiKey:process.env.GEMINI_API_KEY
 };

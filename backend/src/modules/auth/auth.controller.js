@@ -1,9 +1,14 @@
 import { validateRegisterUser } from "./auth.validation.js";
-import { getRefreshTokenService, loginUserService, registerUserService } from "./auth.service.js";
+import {
+  getRefreshTokenService,
+  loginUserService,
+  registerUserService,
+  verifyResetPasswordTokenService,
+} from "./auth.service.js";
 import { verifyJwt } from "../../config/jwt/jwt.js";
 import { User } from "../users/user.model.js";
 import sendEmail from "../../config/email.service.js";
-import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
+import { errorMessage, notValidRequest, successMessage } from "../../config/responsehandlers/errorhandler.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -45,7 +50,7 @@ export const loginUser = async (req, res) => {
 export const refreshToken = async (req, res) => {
   try {
     const cookie = req.cookies;
-    console.log("cookie is ", cookie);
+
     if (!cookie.refreshToken) {
       return res.status(200).json({
         status: false,
@@ -70,9 +75,7 @@ export const forgotPassword = async (req, res) => {
     const isemailExist = await User.findOne({ email });
     if (isemailExist) {
       const code = 94141;
-      console.log("isemailexist", isemailExist);
-      isemailExist.forgotCode(code);
-      await User.save();
+      await User.findOneAndUpdate({ email: email }, { forgotCode: code });
       sendEmail(code);
       return successMessage(res, 200, true, isemailExist, "Verification email has been to this email");
     }
@@ -82,4 +85,16 @@ export const forgotPassword = async (req, res) => {
   } catch (error) {
     return errorMessage(res, 400, false, error.message, "Error");
   }
+};
+
+export const verifyResetPasswordToken = async (req, res) => {
+  const { token } = req.params;
+  if (!token) {
+    return notValidRequest(res, 404);
+  }
+  const response = await verifyResetPasswordTokenService(token);
+  if(response){
+     return successMessage(res,200,true,response,"Successfully verified")
+  }
+  return errorMessage(res,400,false,"Not verified","Error")
 };

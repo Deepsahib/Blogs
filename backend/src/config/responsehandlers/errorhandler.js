@@ -13,3 +13,9 @@ export const successMessage=(res,status,success,data,message)=>{
     })
 }
 
+export const notValidRequest=(res,status)=>{
+ return res.status(status).json({
+  success:false,
+   message:"Not a valid request"
+ })
+}

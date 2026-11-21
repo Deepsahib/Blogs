@@ -29,10 +29,7 @@ export const loginUserService = async (body) => {
   if (!isExistingUser) {
     throw new Error("User has not been registered with us");
   }
-  const isPasswordCorrect = await bcrypt.compare(
-    password,
-    isExistingUser.password,
-  );
+  const isPasswordCorrect = await bcrypt.compare(password, isExistingUser.password);
   if (!isPasswordCorrect) {
     throw new Error("Password is not correct");
   }
@@ -46,13 +43,20 @@ export const loginUserService = async (body) => {
       email: isExistingUser.email,
     },
     token: token,
-    refreshToken
+    refreshToken,
   };
 };
 
-export const getRefreshTokenService=(cookie)=>{
-  if(cookie){
-    const token=getAccessToken(cookie);
+export const getRefreshTokenService = (cookie) => {
+  if (cookie) {
+    const token = getAccessToken(cookie);
     return token;
   }
-}
+};
+
+export const verifyResetPasswordTokenService = async (token, userId) => {
+  const isVerifyToken = await User.findOne({forgotCode:token});
+  if(isVerifyToken){
+    return true
+  }
+};
