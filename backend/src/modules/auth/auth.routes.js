@@ -1,5 +1,5 @@
 import express from 'express';
-import { forgotPassword, loginUser, refreshToken, registerUser, verifyResetPasswordToken } from './auth.controller.js';
+import { forgotPassword, loginUser, refreshToken, registerUser, resetUserPasswords, verifyResetPasswordToken } from './auth.controller.js';
 const router=express.Router();
 
 
@@ -8,5 +8,6 @@ router.post("/login",loginUser)
 router.post("/refresh-token",refreshToken)
 router.post("/forgot-password",forgotPassword)
 router.post("/reset-password/:token",verifyResetPasswordToken)
+router.post("/resetPasswords/:code",resetUserPasswords)
 
 export {router as authRoutes}

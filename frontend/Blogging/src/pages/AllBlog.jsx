@@ -177,9 +177,35 @@ const AllBlog = () => {
           </div>
         )}
       </section>
-      <h1 onClick={handleNextClick}>Next</h1>
-      <h1>Showing {page} out of {totalpage}</h1>
-      <h1 onClick={handlePreviousClick}>Previous</h1>
+      <nav
+        aria-label="Pagination"
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 pb-16 sm:px-10"
+      >
+        <button
+          type="button"
+          onClick={handlePreviousClick}
+          disabled={page === 1}
+          className="flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-5 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-gray-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <span aria-hidden="true">←</span>
+          Previous
+        </button>
+
+        <p className="text-sm font-medium text-gray-500">
+          Page <span className="text-gray-900">{page}</span> of{" "}
+          <span className="text-gray-900">{totalpage}</span>
+        </p>
+
+        <button
+          type="button"
+          onClick={handleNextClick}
+          disabled={page === totalpage}
+          className="flex h-11 items-center gap-2 rounded-full bg-gray-900 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Next
+          <span aria-hidden="true">→</span>
+        </button>
+      </nav>
       {/* Footer */}
       <footer className="border-t border-gray-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-10">

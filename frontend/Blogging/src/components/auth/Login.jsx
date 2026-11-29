@@ -38,7 +38,8 @@ const Login = () => {
       localStorage.setItem("token", response.data.token);
       navigate("/");
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      console.log(error.response.data)
+      toast.error(error?.response?.data?.error || "Something went wrong");
     }
   }
 

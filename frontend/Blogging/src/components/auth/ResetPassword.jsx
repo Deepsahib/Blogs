@@ -31,8 +31,12 @@ const ResetPassword = () => {
       alert("Please confirm your password");
       return;
     }
+    if(data.password!=data.confirmPassword){
+      alert("Both password should be same ");
+      return;
+    }
 
-    const repsonse = await sendResestPasswordService(data);
+    const repsonse = await sendResestPasswordService(data,token);
   }
 
   function handleChange(e) {
@@ -214,9 +218,7 @@ const ResetPassword = () => {
             <div className="rp-card">
               <form onSubmit={handleFormSubmit} className="rp-form">
                 <div className="rp-field">
-                  <label htmlFor="password">
-                    New password
-                  </label>
+                  <label htmlFor="password">New password</label>
                   <input
                     id="password"
                     name="password"
@@ -230,9 +232,7 @@ const ResetPassword = () => {
                 </div>
 
                 <div className="rp-field">
-                  <label htmlFor="confirmPassword">
-                    Confirm password
-                  </label>
+                  <label htmlFor="confirmPassword">Confirm password</label>
                   <input
                     id="confirmPassword"
                     name="confirmPassword"
@@ -279,10 +279,7 @@ const ResetPassword = () => {
                   {showpassword ? "Hide passwords" : "Show passwords"}
                 </button>
 
-                <button
-                  type="submit"
-                  className="rp-submit"
-                >
+                <button type="submit" className="rp-submit">
                   Reset password
                 </button>
               </form>
@@ -309,9 +306,7 @@ const ResetPassword = () => {
               </svg>
             </div>
             <h1>This link is invalid</h1>
-            <p>
-              This reset link may have expired or is no longer valid.
-            </p>
+            <p>This reset link may have expired or is no longer valid.</p>
           </div>
         )}
 

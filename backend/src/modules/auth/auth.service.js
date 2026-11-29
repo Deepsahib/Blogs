@@ -1,3 +1,4 @@
+import hashPassword from "../../config/common/PasswordHash.js";
 import { getAccessToken, getRefreshToken } from "../../config/jwt/jwt.js";
 import { User } from "../users/user.model.js";
 import bcrypt from "bcrypt";
@@ -24,12 +25,14 @@ export const registerUserService = async (body) => {
 
 export const loginUserService = async (body) => {
   const { email, password } = body;
+  console.log("password is ",password)
   const isExistingUser = await User.findOne({ email });
-
+ console.log("isexistinguser",isExistingUser);
   if (!isExistingUser) {
     throw new Error("User has not been registered with us");
   }
   const isPasswordCorrect = await bcrypt.compare(password, isExistingUser.password);
+  console.log("ispassword correct",isPasswordCorrect);
   if (!isPasswordCorrect) {
     throw new Error("Password is not correct");
   }
@@ -60,3 +63,15 @@ export const verifyResetPasswordTokenService = async (token, userId) => {
     return true
   }
 };
+
+export const resetUserPasswordsService=async(password,confirmPassword,code)=>{
+  const findToReset=await User.findOne({forgotCode:code});
+  console.log("findToresrt",findToReset);
+  const hashedPassword=await hashPassword(password);
+  console.log("hashedpasssword",hashedPassword);
+  if(findToReset){
+    const ans=await User.findOneAndUpdate({forgotCode:code},{password:hashedPassword},{new:true}); 
+    console.log("ans",ans);
+    return true;
+  }
+}

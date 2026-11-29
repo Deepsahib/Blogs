@@ -3,6 +3,7 @@ import {
   getRefreshTokenService,
   loginUserService,
   registerUserService,
+  resetUserPasswordsService,
   verifyResetPasswordTokenService,
 } from "./auth.service.js";
 import { verifyJwt } from "../../config/jwt/jwt.js";
@@ -93,8 +94,19 @@ export const verifyResetPasswordToken = async (req, res) => {
     return notValidRequest(res, 404);
   }
   const response = await verifyResetPasswordTokenService(token);
-  if(response){
-     return successMessage(res,200,true,response,"Successfully verified")
+  if (response) {
+    return successMessage(res, 200, true, response, "Successfully verified");
   }
-  return errorMessage(res,400,false,"Not verified","Error")
+  return errorMessage(res, 400, false, "Not verified", "Error");
+};
+
+export const resetUserPasswords = async (req, res) => {
+  try {
+    const { password, confirmPassword } = req.body;
+    const { code } = req.params;
+    const response = await resetUserPasswordsService(password, confirmPassword, code);
+    return successMessage(res, 200, true, response, "Password Reset Successfully");
+  } catch (error) {
+    return errorMessage(res, 200, true, error.message, "Not able to reset password");
+  }
 };

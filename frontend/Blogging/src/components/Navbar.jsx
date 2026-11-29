@@ -1,12 +1,8 @@
-import  { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Myprofile from "../pages/Myprofile.jsx";
 
 const Navbar = () => {
- 
-
   const navigate=useNavigate();
-
 
   const navbaritems = [
     { title: "Home", path: "/" },
@@ -25,16 +21,19 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-gray-200/70 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
-        <h1 className="cursor-pointer text-xl font-semibold tracking-tight text-gray-900">
+        <h1
+          onClick={() => navigate("/")}
+          className="cursor-pointer text-xl font-semibold tracking-tight text-gray-900"
+        >
           journal<span className="text-gray-400">.</span>
         </h1>
 
-        <div className="flex items-center gap-2 sm:gap-8">
+        <div className="flex items-center gap-1 sm:gap-2">
           {navbaritems.map((item) => (
             <button
               key={item.path}
               onClick={() => handleRoutes(item.path)}
-              className={`rounded-full px-3 py-2 text-sm font-medium transition-all duration-200 sm:px-4 ${
+              className={`hidden rounded-full px-3 py-2 text-sm font-medium transition-all duration-200 md:block sm:px-4 ${
                 item.title === "Get started"
                   ? "bg-black text-white hover:bg-gray-800"
                   : "text-gray-500 hover:bg-gray-100 hover:text-black"
@@ -43,9 +42,9 @@ const Navbar = () => {
               {item.title}
             </button>
           ))}
+          <Myprofile />
         </div>
       </div>
-       <Myprofile/>
     </nav>
   );
 };
