@@ -31,3 +31,8 @@ export const sendResestPasswordService = async (data, token) => {
   const response = await api.post(`api/v1/auth/resetPasswords/${token}`, data);
   return response.data;
 };
+
+export const getMeService=async()=>{
+  const response=await api.get("api/v1/user/getMe");
+  console.log("response is ",response);
+}

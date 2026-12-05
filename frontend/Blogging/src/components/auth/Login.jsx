@@ -3,8 +3,15 @@ import toast, { Toaster } from "react-hot-toast";
 import { loginUserService } from "../../services/userService.js";
 import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 const Login = () => {
+
+   const user=useAuth();
+   console.log("value is ",user);
+   
+
+
   const navigate = useNavigate();
 
   const [data, setdata] = useState({
@@ -34,7 +41,10 @@ const Login = () => {
 
       if (response.data.success == true) {
         toast.success(response.data.message);
+        user.setUser({userName:response.data.data.name,isLoggedIn:true});
+        
       }
+      console.log("response from the login api is ",response);
       localStorage.setItem("token", response.data.token);
       navigate("/");
     } catch (error) {

@@ -7,11 +7,14 @@ const Blogs = () => {
   const [open, setopen] = useState(false);
   const [opendelete, setopendelete] = useState(false);
   const [id, setid] = useState(null);
+  const [deleteId, setdeleteId] = useState(null)
   const [values, setvalues] = useState({
     title: "",
     description: "",
   });
 
+
+  
   async function getUserBlogs() {
     try {
       const userBlogs = await getUserBlogsService();
@@ -62,10 +65,15 @@ const Blogs = () => {
   async function hanldeBlogDelete(item){
     
     setopendelete(true);
-     const deleteBlog=await deleteBlogService(item._id);
-   
+     const deleteBlog=await deleteBlogService(deleteId);
     getUserBlogs();
   }
+
+  function handledetepopup(item){
+    setdeleteId(item._id)
+    setopendelete(true)
+  }
+    
 
   return (
     <div className="min-h-screen bg-gray-50 px-5 py-10 sm:px-10">
@@ -117,7 +125,7 @@ const Blogs = () => {
                     Edit Blog
                   </button>
 
-                  <button onClick={()=>hanldeBlogDelete(item)} className="flex-1 rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+                  <button  onClick={()=>handledetepopup(item)} className="flex-1 rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
                     Delete
                   </button>
                 </div>
@@ -125,6 +133,11 @@ const Blogs = () => {
             </div>
           ))}
         </div>
+{opendelete && <div>
+  <h1>Are you really want to this delete this   </h1>
+  <button onClick={hanldeBlogDelete}>Yes</button>
+  <button onClick={()=>setopendelete(false)}>Cancel</button>
+  </div>}
 
         {/* Edit Modal */}
         {open && (

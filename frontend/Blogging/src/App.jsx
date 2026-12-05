@@ -1,4 +1,4 @@
-import AppRoute from './routes/AppRoute.jsx'
+import AppRoute from "./routes/appRoute.jsx"
 
 const App = () => {
   return (

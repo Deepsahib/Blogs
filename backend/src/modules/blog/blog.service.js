@@ -37,8 +37,9 @@ export const getBlogsByIdService = async (id) => {
   return response;
 };
 
-export const updateBlogService = async ({ id, title, description }) => {
-  const updateBlog = await Blog.findByIdAndUpdate(id, { title, description }, { new: true });
+export const updateBlogService = async ({ id, title, description,user }) => {
+  const updateBlog = await Blog.findOneAndUpdate({_id:id,userId:user}, { title, description }, { new: true });
+  console.log("updatedblog",updateBlog);
   return updateBlog;
 };
 
@@ -52,8 +53,8 @@ export const getUserBlogsSercvice = async (id) => {
   }
 };
 
-export const deleteBlogService = async (id) => {
-  const deleteBlog = await Blog.findByIdAndDelete(id);
+export const deleteBlogService = async (id,user) => {
+  const deleteBlog = await Blog.findOneAndDelete({_id:id,userId:user});
   return deleteBlog;
 };
 

@@ -69,11 +69,12 @@ export const getBlogById = async (req, res) => {
 export const updateBlog = async (req, res) => {
   try {
     const { id } = req.params;
+    const {user}=req;
     const { title, description } = req.body;
-    const updatedBlog = await updateBlogService({ id, title, description });
+    const updatedBlog = await updateBlogService({ id, title, description,user });
     return successMessage(res, 200, true, updatedBlog, "Your blog has been updated");
   } catch (error) {
-    return errorMessage("false", error.message, "There is an error updating your blog");
+    return errorMessage(res,400,"false",error.message, "There is an error updating your blog");
   }
 };
 
@@ -92,7 +93,8 @@ export const getUserBlogs = async (req, res) => {
 export const deleteUserBlogs = async (req, res) => {
   try {
     const { id } = req.params;
-    const deleteBlogs = await deleteBlogService(id);
+    const {user}=req;
+    const deleteBlogs = await deleteBlogService(id,user);
     return successMessage(res, 200, true, deleteBlogs, "Your blog has been deleted successfully");
   } catch (error) {
     return errorMessage(false, error.message, "Error happened while deleting");

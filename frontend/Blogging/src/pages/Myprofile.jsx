@@ -32,6 +32,10 @@ const Myprofile = () => {
         .toUpperCase()
     : "U";
 
+    function handleLogout(){
+      localStorage.clea
+    }
+
   return (
     <div className="relative ml-1">
       <button
@@ -86,6 +90,8 @@ const Myprofile = () => {
               >
                 My profile
               </button>
+
+              <button onClick={handleLogout}>Logout</button>
             </>
           ) : (
             <div className="px-3 py-4">
