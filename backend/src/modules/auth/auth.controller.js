@@ -110,3 +110,12 @@ export const resetUserPasswords = async (req, res) => {
     return errorMessage(res, 200, true, error.message, "Not able to reset password");
   }
 };
+
+export const logOut=(req,res)=>{
+ try {
+  res.clearCookie("refreskToken",{httpOnly:true});
+  return successMessage(res,200,true,"done","Logggedout successfully")
+ } catch (error) {
+   return errorMessage(res,401,false,error.message,"There has been error logging out")  
+ }
+}

@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { getUserProfileService } from "../services/userService.js";
+import { getUserProfileService, handleLogoutService } from "../services/userService.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const Myprofile = () => {
   const [data, setData] = useState(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+
+
+  const value=useAuth();
+  console.log("value is ",value);
 
   const getMyprofile = async () => {
     try {
@@ -32,8 +37,11 @@ const Myprofile = () => {
         .toUpperCase()
     : "U";
 
-    function handleLogout(){
-      localStorage.clea
+   async function handleLogout(){
+      await handleLogoutService();
+      localStorage.removeItem("token");
+      value.setUser(null);
+
     }
 
   return (
