@@ -1,4 +1,4 @@
-import api from "../api/axios.jsx";
+import api from "../api/axios.js";
 
 export const createBlogService = async (data) => {
   const response = await api.post("api/v1/blog/create", data);

@@ -32,6 +32,7 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     const loginuser = await loginUserService({ email, password });
+    console.log("loginuser",loginuser);
 
     if (loginuser) {
       res.cookie("refreshToken", `${loginuser.refreshToken}`, {
@@ -41,7 +42,7 @@ export const loginUser = async (req, res) => {
     }
 
     if (loginUser) {
-      return successMessage(res, 200, true, loginuser.user, loginuser.token, "You have been successfully LoggedIn");
+      return successMessage(res, 200, true, loginuser,"You have been successfully LoggedIn");
     }
   } catch (error) {
     return errorMessage(res, 400, false, error.message);

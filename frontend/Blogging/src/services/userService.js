@@ -36,3 +36,8 @@ export const getMeService=async()=>{
   const response=await api.get("api/v1/user/getMe");
   console.log("response is ",response);
 }
+
+export const handleLogoutService=async()=>{
+  const response=await api.post("api/v1/auth/logout");
+  return response.data
+}

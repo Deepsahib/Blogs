@@ -38,7 +38,7 @@ const Login = () => {
       e.preventDefault();
 
       const response = await loginUserService(data);
-
+      console.log("response is ",response);
       if (response.data.success == true) {
         toast.success(response.data.message);
         user.setUser({userName:response.data.data.name,isLoggedIn:true});
@@ -71,7 +71,6 @@ const Login = () => {
 
   return (
     <div className="min-h-screen bg-[#fbfbfd] font-sans text-[#1d1d1f]">
-      <Toaster position="top-right" />
       <GoogleLogin
         onSuccess={(credentialResponse) => {}}
         onError={() => {

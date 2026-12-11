@@ -10,7 +10,12 @@ const clientid = import.meta.env.VITE_CLIENT_ID;
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <Toaster position="top-right" />
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        duration: 3000,
+      }}
+    />
     <GoogleOAuthProvider clientId={clientid}>
       <AuthProvider>
         <App />
