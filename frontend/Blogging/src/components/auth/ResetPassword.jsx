@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { checkResetPasswordService, sendResestPasswordService } from "../../services/userService.js";
+import toast from "react-hot-toast";
 
 const ResetPassword = () => {
   const { token } = useParams();
@@ -10,6 +11,8 @@ const ResetPassword = () => {
     password: "",
     confirmPassword: "",
   });
+
+  const navigate=useNavigate();
 
   async function resetPassword() {
     const response = await checkResetPasswordService(token);
@@ -31,12 +34,18 @@ const ResetPassword = () => {
       alert("Please confirm your password");
       return;
     }
-    if(data.password!=data.confirmPassword){
+    if (data.password != data.confirmPassword) {
       alert("Both password should be same ");
       return;
     }
 
-    const repsonse = await sendResestPasswordService(data,token);
+    const response = await sendResestPasswordService(data, token);
+    toast.success(response.message);
+    console.log("response from the backend is ", response);
+
+    if (response.success) {
+      navigate("/login")
+    }
   }
 
   function handleChange(e) {

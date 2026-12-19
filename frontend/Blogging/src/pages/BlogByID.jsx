@@ -8,6 +8,7 @@ const BlogByID = () => {
   const [loading, setloading] = useState(true);
   const [showcomments, setshowcomments] = useState(false);
   const [comment, setcomment] = useState("");
+  const [blogComments, setblogComments] = useState([]);
   
   const { id } = useParams();
 
@@ -51,7 +52,7 @@ const BlogByID = () => {
     const commentBlog=await commentBlogService(id,comment);
     toast.success(commentBlog.message);
     setcomment("")
-    getBlogsById();
+    getBlogComment(); 
   }
 
 const ans = data.comments.sort((a, b) => {
@@ -60,7 +61,7 @@ const ans = data.comments.sort((a, b) => {
 
 async function getBlogComment(){
    const getBlogComment=await getBlogCommentService(id);
-   console.log("getblo",getBlogComment);
+   setblogComments(getBlogComment.data);
 }
 
   return (
@@ -119,9 +120,10 @@ async function getBlogComment(){
           )}
 
           <div className="mt-8 space-y-3">
-            {data.comments.map((a, index) => (
+            {blogComments.map((a, index) => (
               <div key={index} className="rounded-xl bg-gray-50 px-4 py-3 text-sm leading-6 text-gray-700">
-                {a.comment}
+                {a.text}
+                {a.userId.userName}
               </div>
             ))}
           </div>

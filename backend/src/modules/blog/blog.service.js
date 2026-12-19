@@ -39,7 +39,7 @@ export const getBlogsByIdService = async (id) => {
 
 export const updateBlogService = async ({ id, title, description,user }) => {
   const updateBlog = await Blog.findOneAndUpdate({_id:id,userId:user}, { title, description }, { new: true });
-  console.log("updatedblog",updateBlog);
+  
   return updateBlog;
 };
 
@@ -85,7 +85,7 @@ export const commentBlogService=async(comment,id)=>{
 }
 
 export const getBlogCommentService=async(id)=>{
-console.log("came here")
+
   const commentBlog=await Blog.findById(id);
   return commentBlog.comments;
 

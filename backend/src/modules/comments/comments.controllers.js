@@ -1,0 +1,27 @@
+import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
+import { getUserCommentsServcice, userCommentService } from "./comments.service.js";
+
+export const userComment = async (req, res) => {
+  try {
+    const { comment } = req.body;
+    const blogId = req.params.id;
+    const { user } = req;
+    const comments = await userCommentService(comment, blogId, user);
+    return successMessage(res,200,true,comments,"Comment Added successfully");
+    
+  } catch (error) {
+    return errorMessage(res,400,false,error.message,"Error fetching comments")
+  }
+};
+
+export const getBlogComments = async (req, res) => {
+  try {
+    const blogId = req.params.id;
+    const userBlogComments = await getUserCommentsServcice(blogId);
+    if (userBlogComments) {
+      return successMessage(res, 200, true, userBlogComments, "Successfully fetched comments");
+    }
+  } catch (error) {
+    return errorMessage(res, 401, false, error.message, "There has been error occured fetching comments");
+  }
+};

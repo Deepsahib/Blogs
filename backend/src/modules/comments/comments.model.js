@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const commentModel=await mongoose.Schema({
+const commentModel=new mongoose.Schema({
 
     userId:{
         type:mongoose.Schema.Types.ObjectId,
@@ -15,5 +15,5 @@ const commentModel=await mongoose.Schema({
     }
 }) 
 
-const Comment=await mongoose.Model("Comment",commentModel);
+const Comment=new mongoose.model("Comment",commentModel);
 export default Comment;

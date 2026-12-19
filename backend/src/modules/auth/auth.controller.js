@@ -32,7 +32,7 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     const loginuser = await loginUserService({ email, password });
-    console.log("loginuser",loginuser);
+   
 
     if (loginuser) {
       res.cookie("refreshToken", `${loginuser.refreshToken}`, {

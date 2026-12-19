@@ -1,3 +1,4 @@
+import { uploadToImagekit } from "../../config/ImageKit/imagekitImageuploader.js";
 import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
 import Blog from "./blog.model.js";
 import {
@@ -121,7 +122,7 @@ export const likeUserBlog = async (req, res) => {
 export const commentBlog=async(req,res)=>{
  try {
    const {comment}=req.body;
-   console.log("comment is ",comment);
+ 
    const {id}=req.params;
    
   const blogComment=await commentBlogService(comment,id);
