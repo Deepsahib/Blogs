@@ -20,7 +20,10 @@ export const registerUserService = async (body) => {
     password: hashpassword,
   });
 
-  return userRegister;
+  return {
+    userName:userRegister.userName,
+    email:userRegister.email
+  };
 };
 
 export const loginUserService = async (body) => {

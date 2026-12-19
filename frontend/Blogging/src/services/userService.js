@@ -38,6 +38,6 @@ export const getMeService=async()=>{
 }
 
 export const handleLogoutService=async()=>{
-  const response=await api.post("api/v1/auth/logout");
+  const response=await api.post("api/v1/auth/logout",{withCredentials:true});
   return response.data
 }

@@ -34,11 +34,12 @@ const Register = () => {
       }
       
     } catch (error) {
+      console.log("error",error.response);
        if(error.response.data.success==false){
         setloading(false);
        }
       toast.error(
-        error?.response?.data?.message || "Something went wrong"
+        error?.response?.data?.error || "Something went wrong"
       );
     }
   }

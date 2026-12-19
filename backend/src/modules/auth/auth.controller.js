@@ -23,7 +23,7 @@ export const registerUser = async (req, res) => {
       return successMessage(res, 200, true, register, "Thanks for registering With Us");
     }
   } catch (error) {
-    return errorMessage(res, 400, false, error.message);
+    return errorMessage(res, 400, false, error.message,"There has been registering this user");
   }
 };
 
@@ -32,7 +32,7 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     const loginuser = await loginUserService({ email, password });
-   
+    console.log('login user',loginuser);
 
     if (loginuser) {
       res.cookie("refreshToken", `${loginuser.refreshToken}`, {
@@ -40,9 +40,14 @@ export const loginUser = async (req, res) => {
         httpOnly: true,
       });
     }
+   
+    const User={
+     user:loginuser.user,
+     accessToken:loginuser.token
+    }
 
-    if (loginUser) {
-      return successMessage(res, 200, true, loginuser,"You have been successfully LoggedIn");
+    if (loginuser) {
+      return successMessage(res, 200, true,User,"You have been successfully LoggedIn");
     }
   } catch (error) {
     return errorMessage(res, 400, false, error.message);
@@ -54,7 +59,7 @@ export const refreshToken = async (req, res) => {
     const cookie = req.cookies;
 
     if (!cookie.refreshToken) {
-      return res.status(200).json({
+      return res.status(400).json({
         status: false,
         message: "Refresh token has been expired",
       });
@@ -113,8 +118,9 @@ export const resetUserPasswords = async (req, res) => {
 };
 
 export const logOut=(req,res)=>{
+  console.log("came here")
  try {
-  res.clearCookie("refreskToken",{httpOnly:true});
+  res.clearCookie("refreshToken",{httpOnly:true});
   return successMessage(res,200,true,"done","Logggedout successfully")
  } catch (error) {
    return errorMessage(res,401,false,error.message,"There has been error logging out")  

@@ -2,6 +2,7 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: "http://localhost:3000",
+  withCredentials: true,
   timeout: "10000",
 });
 
@@ -30,26 +31,34 @@ api.interceptors.response.use(
   (response) => response,
 
   async (error) => {
+    console.log("error si ", error.response);
     const originalRequest = error.config;
+    console.log("original request", originalRequest);
+    let refreshPromise = null;
+    if (
+      error.response?.status === 400 &&
+      error.response?.data?.message === "Unauthorised" &&
+      originalRequest &&
+      !originalRequest._retry
+    ) {
+      originalRequest._retry = true;
 
-    if (error.response?.status === 400 && error.response.data.message == "Unauthorised") {
       try {
-        // if (!refreshPromise) {
-        //   refreshPromise =
-        refreshApi
-          .post("/api/v1/auth/refresh-token")
-          .then((response) => {
-            const newToken = response.data.data;
+        if (!refreshPromise) {
+          refreshPromise = refreshApi
+            .post("/api/v1/auth/refresh-token")
+            .then((response) => {
+              const newToken = response.data.data;
+              localStorage.setItem("token", newToken);
 
-            localStorage.setItem("token", newToken);
+              return newToken;
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
+        }
 
-            return newToken;
-          })
-          .finally(() => {
-            refreshPromise = null;
-          });
-
-        // const newToken = await refreshPromise;
+        const newToken = await refreshPromise;
 
         originalRequest.headers.Authorization = `Bearer ${newToken}`;
 

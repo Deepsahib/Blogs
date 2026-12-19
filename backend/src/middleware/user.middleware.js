@@ -3,9 +3,8 @@ import env from "../config/env.js";
 
 export const getUserMiddleware = async (req, res, next) => {
   try {
-    const id = req.headers.authorization||req.cookie.refreshToken;
-   
-   
+    const id = req.headers.authorization || req.cookie.refreshToken;
+
     const decode = id.split(" ")[1];
     const verifyId = jwt.verify(decode, env.jwtAccessToken);
 

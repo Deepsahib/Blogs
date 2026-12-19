@@ -45,7 +45,7 @@ const Login = () => {
         
       }
       console.log("response from the login api is ",response);
-      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("token", response.data.data.accessToken);
       navigate("/");
     } catch (error) {
       console.log(error.response.data)
