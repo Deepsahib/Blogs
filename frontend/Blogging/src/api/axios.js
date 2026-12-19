@@ -26,17 +26,14 @@ api.interceptors.request.use(
     return Promise.reject(error);
   },
 );
-
+let refreshPromise = null;
 api.interceptors.response.use(
   (response) => response,
-
   async (error) => {
-    console.log("error si ", error.response);
     const originalRequest = error.config;
-    console.log("original request", originalRequest);
-    let refreshPromise = null;
+
     if (
-      error.response?.status === 400 &&
+      error.response?.status === 401 &&
       error.response?.data?.message === "Unauthorised" &&
       originalRequest &&
       !originalRequest._retry

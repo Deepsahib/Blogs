@@ -7,7 +7,7 @@ export const userCommentService = async (text, blogId, userId) => {
     blogId,
     text,
   });
-  console.log("create comment", createComment);
+ 
 };
 
 export const getUserCommentsServcice = async (blogId) => {

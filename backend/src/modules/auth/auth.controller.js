@@ -32,7 +32,7 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     const loginuser = await loginUserService({ email, password });
-    console.log('login user',loginuser);
+  
 
     if (loginuser) {
       res.cookie("refreshToken", `${loginuser.refreshToken}`, {
@@ -118,7 +118,7 @@ export const resetUserPasswords = async (req, res) => {
 };
 
 export const logOut=(req,res)=>{
-  console.log("came here")
+
  try {
   res.clearCookie("refreshToken",{httpOnly:true});
   return successMessage(res,200,true,"done","Logggedout successfully")
