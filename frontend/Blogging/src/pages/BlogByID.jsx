@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { commentBlogService, getBlogById, getBlogCommentService } from "../services/blogService.js";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -18,7 +18,8 @@ const BlogByID = () => {
       if (response) {
         setdata(response.data);
       }
-    } catch (error) {
+    } catch {
+      // The page stays on its loading fallback when the blog cannot be loaded.
     } finally {
       setloading(false);
     }
@@ -55,45 +56,59 @@ const BlogByID = () => {
     getBlogComment(); 
   }
 
-const ans = data.comments.sort((a, b) => {
-  return new Date(b.createdAt) - new Date(a.createdAt);
-});
-
 async function getBlogComment(){
    const getBlogComment=await getBlogCommentService(id);
    setblogComments(getBlogComment.data);
 }
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] px-4 py-8 sm:px-6 sm:py-12">
-      <main className="mx-auto max-w-5xl">
-        <article className="overflow-hidden rounded-[2rem] border border-gray-200/80 bg-white shadow-[0_20px_60px_-35px_rgba(15,23,42,0.35)]">
-          <div className="relative h-[260px] overflow-hidden bg-gray-200 sm:h-[390px] lg:h-[480px]">
-            <img src={data.imageUrl} alt={data.title} className="h-full w-full object-cover" />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 to-transparent" />
+    <div className="min-h-screen bg-[#f7f7f5] px-4 py-6 sm:px-6 sm:py-10 lg:py-14">
+      <main className="mx-auto max-w-6xl">
+        <article className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_18px_55px_-38px_rgba(15,23,42,0.45)] sm:rounded-[1.75rem]">
+          <div className="relative h-[220px] overflow-hidden bg-gray-200 sm:h-[360px] lg:h-[440px]">
+            <img
+              src={data.imageUrl}
+              alt={data.title}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
           </div>
 
-          <div className="px-6 py-8 sm:px-12 sm:py-12 lg:px-20 lg:py-16">
+          <div className="px-5 py-7 sm:px-10 sm:py-10 lg:px-16 lg:py-14">
             <div className="mx-auto max-w-3xl">
-              <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-indigo-600">Featured story</p>
-              <h1 className="text-3xl font-bold leading-tight tracking-tight text-gray-950 sm:text-5xl">{data.title}</h1>
-              <div className="my-8 h-1 w-16 rounded-full bg-indigo-600" />
-              <p className="whitespace-pre-wrap text-base leading-8 text-gray-600 sm:text-lg sm:leading-9">{data.description}</p>
+              {data.category && (
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-indigo-600">
+                  {data.category}
+                </p>
+              )}
+              <h1 className="text-[2rem] font-bold leading-[1.12] tracking-[-0.035em] text-gray-950 sm:text-5xl">
+                {data.title}
+              </h1>
+              <div className="my-7 h-px w-full bg-gray-100 sm:my-9" />
+              <p className="whitespace-pre-wrap break-words text-base leading-8 text-gray-600 sm:text-lg sm:leading-9">
+                {data.description}
+              </p>
             </div>
           </div>
         </article>
 
-        <section className="mx-auto mt-8 max-w-3xl rounded-[1.5rem] border border-gray-200/80 bg-white p-6 shadow-[0_16px_45px_-35px_rgba(15,23,42,0.4)] sm:mt-10 sm:p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mx-auto mt-6 max-w-3xl rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_16px_45px_-35px_rgba(15,23,42,0.4)] sm:mt-8 sm:p-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Discussion</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-gray-900">Join the conversation</h2>
+              <div className="mt-1 flex items-center gap-2.5">
+                <h2 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+                  Join the conversation
+                </h2>
+                <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600">
+                  {blogComments.length}
+                </span>
+              </div>
             </div>
-            {data.comments.length}
             <button
               type="button"
               onClick={handleComments}
-              className="w-full rounded-xl bg-gray-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100 sm:w-auto"
+              className="w-full shrink-0 rounded-xl bg-gray-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100 sm:w-auto"
             >
               Add a comment
             </button>
@@ -112,21 +127,37 @@ async function getBlogComment(){
               />
               <button
                 type="submit"
-                className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+                className="shrink-0 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100"
               >
                 Post comment
               </button>
             </form>
           )}
 
-          <div className="mt-8 space-y-3">
-            {blogComments.map((a, index) => (
-              <div key={index} className="rounded-xl bg-gray-50 px-4 py-3 text-sm leading-6 text-gray-700">
-                {a.text}
-                {a.userId.userName}
-              </div>
-            ))}
-          </div>
+          {blogComments.length > 0 ? (
+            <div className="mt-7 space-y-3">
+              {blogComments.map((a, index) => {
+                const userName = a.userId?.userName || "Anonymous";
+                const initial = userName.charAt(0).toUpperCase();
+
+                return (
+                  <div key={index} className="flex gap-3 rounded-xl border border-gray-100 bg-gray-50/70 px-4 py-4">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xs font-bold text-white">
+                      {initial}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-gray-900">{userName}</p>
+                      <p className="mt-1 break-words text-sm leading-6 text-gray-600">{a.text}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-7 rounded-xl border border-dashed border-gray-200 px-5 py-8 text-center">
+              <p className="text-sm text-gray-500">No comments yet. Start the conversation.</p>
+            </div>
+          )}
         </section>
       </main>
     </div>
