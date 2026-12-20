@@ -1,6 +1,7 @@
-import { randomInt } from "node:crypto";
+import crypto from "node:crypto";
 
 export const generateRandomCode = () => {
-    return randomInt(100000, 1000000);
+    return crypto.randomBytes(32).toString("hex");
 };
 
+let ans=generateRandomCode();

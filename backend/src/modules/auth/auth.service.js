@@ -61,7 +61,12 @@ export const getRefreshTokenService = (cookie) => {
 };
 
 export const verifyResetPasswordTokenService = async (token, userId) => {
-  const isVerifyToken = await User.findOne({ forgotCode: token });
+  const hashedToken = crypto
+    .createHash("sha256")
+    .update(token)
+    .digest("hex");
+  
+  const isVerifyToken = await User.findOne({ forgotCode: hashedToken });
   if (!isVerifyToken) {
     throw new Error("The token in invalid");
   }
@@ -75,11 +80,16 @@ export const verifyResetPasswordTokenService = async (token, userId) => {
 export const resetUserPasswordsService = async (password, confirmPassword, code) => {
   const findToReset = await User.findOne({ forgotCode: code });
 
+  const isPasswordNotExpired = findToReset.forgotCodeExpiry > new Date(Date.now());
+
   const hashedPassword = await hashPassword(password);
 
-  if (findToReset) {
-    const ans = await User.findOneAndUpdate({ forgotCode: code }, { password: hashedPassword,forgotCode:null,forgotCodeExpiry:null }, { new: true });
-
+  if (findToReset && isPasswordNotExpired) {
+    const ans = await User.findOneAndUpdate(
+      { forgotCode: code },
+      { password: hashedPassword, forgotCode: null, forgotCodeExpiry: null },
+      { new: true },
+    );
+    return true;
   }
-
 };

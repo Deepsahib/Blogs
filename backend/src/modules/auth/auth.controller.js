@@ -11,6 +11,7 @@ import { User } from "../users/user.model.js";
 import sendEmail from "../../config/email.service.js";
 import { errorMessage, notValidRequest, successMessage } from "../../config/responsehandlers/errorhandler.js";
 import { generateRandomCode } from "../../config/common/CodeGenerator.js";
+import crypto from "node:crypto";
 
 export const registerUser = async (req, res) => {
   try {
@@ -83,13 +84,16 @@ export const forgotPassword = async (req, res) => {
     if (!isemailExist) {
       return errorMessage(res, 400, false, "No email has been found", "Error");
     }
-    const forgotCodeExpiry = new Date(Date.now() + 5 * 60 * 1000);
-    console.log("forgotcode expiruy", forgotCodeExpiry);
+    const forgotCodeExpiry = new Date(Date.now() + 15 * 60 * 1000);
+
     if (isemailExist) {
       const code = generateRandomCode();
-      await User.findOneAndUpdate({ email: email }, { forgotCode: code, forgotCodeExpiry });
+      
+      const hashedToken = crypto.createHash("sha256").update(code).digest("hex");
+    
+      await User.findOneAndUpdate({ email: email }, { forgotCode: hashedToken, forgotCodeExpiry });
       sendEmail(code);
-      return successMessage(res, 200, true, isemailExist, "Verification email has been to this email");
+      return successMessage(res, 200, true, isemailExist.email, "Verification email has been to this email");
     }
   } catch (error) {
     return errorMessage(res, 400, false, error.message, "Error");
@@ -107,24 +111,26 @@ export const verifyResetPasswordToken = async (req, res) => {
       return successMessage(res, 200, true, response, "Successfully verified");
     }
   } catch (error) {
-    return errorMessage(res, 400, false,error.message,"There has been while forgoting");
+    return errorMessage(res, 400, false, error.message, "There has been while forgoting");
   }
 };
 
 export const resetUserPasswords = async (req, res) => {
   try {
     const { password, confirmPassword } = req.body;
-    if(password!=confirmPassword){
+    if (password != confirmPassword) {
       return res.status(400).json({
-        status:false,
-        message:"password and confirm-password should be same"
-      })
+        status: false,
+        message: "password and confirm-password should be same",
+      });
     }
     const { code } = req.params;
     const response = await resetUserPasswordsService(password, confirmPassword, code);
-    return successMessage(res, 200, true, response, "Password Reset Successfully");
+    if ((response = true)) {
+      return successMessage(res, 200, true, response, "Password Reset Successfully");
+    }
   } catch (error) {
-    return errorMessage(res, 200, true, error.message, "Not able to reset password");
+    return errorMessage(res, 400, true, error.message, "Not able to reset password");
   }
 };
 
