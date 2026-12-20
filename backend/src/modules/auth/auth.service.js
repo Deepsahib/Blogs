@@ -21,8 +21,8 @@ export const registerUserService = async (body) => {
   });
 
   return {
-    userName:userRegister.userName,
-    email:userRegister.email
+    userName: userRegister.userName,
+    email: userRegister.email,
   };
 };
 
@@ -62,19 +62,24 @@ export const getRefreshTokenService = (cookie) => {
 
 export const verifyResetPasswordTokenService = async (token, userId) => {
   const isVerifyToken = await User.findOne({ forgotCode: token });
-  if (isVerifyToken) {
-    return true;
+  if (!isVerifyToken) {
+    throw new Error("The token in invalid");
   }
+  const isNotExpired = isVerifyToken.forgotCodeExpiry > new Date(Date.now());
+  if (isNotExpired == false) {
+    throw new Error("Token has been expired");
+  }
+  return true;
 };
 
 export const resetUserPasswordsService = async (password, confirmPassword, code) => {
   const findToReset = await User.findOne({ forgotCode: code });
-  
+
   const hashedPassword = await hashPassword(password);
- 
+
   if (findToReset) {
-    const ans = await User.findOneAndUpdate({ forgotCode: code }, { password: hashedPassword }, { new: true });
- 
-    return true;
+    const ans = await User.findOneAndUpdate({ forgotCode: code }, { password: hashedPassword,forgotCode:null,forgotCodeExpiry:null }, { new: true });
+
   }
+
 };

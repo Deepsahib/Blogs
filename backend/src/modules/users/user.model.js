@@ -17,8 +17,12 @@ const userSchema = new mongoose.Schema({
   },
 
   forgotCode:{
-    type:String
-  }
+    type:String,
+  },
+  forgotCodeExpiry: {
+    type: Date,
+    default: null
+}
 });
 
 export const User=new mongoose.model("User",userSchema)
