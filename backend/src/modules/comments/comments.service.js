@@ -2,7 +2,7 @@ import Blog from "../blog/blog.model.js";
 import Comment from "./comments.model.js";
 
 export const userCommentService = async (text, blogId, userId) => {
-  const isBlogExist=await Comment.findOne({blogId});
+  const isBlogExist=await Blog.findOne({_id:blogId});
   if(isBlogExist){
   const createComment = await Comment.create({
     userId,
