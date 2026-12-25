@@ -34,17 +34,19 @@ export const getAllBlogsService = async (id, page, limit) => {
 
 export const getBlogsByIdService = async (id) => {
   const response = await Blog.findById(id);
-  if(response){
+  if (response) {
     return response;
   }
   throw new Error("Error Getting Blogs");
-  
 };
 
-export const updateBlogService = async ({ id, title, description,user }) => {
-  const updateBlog = await Blog.findOneAndUpdate({_id:id,userId:user}, { title, description }, { new: true });
+export const updateBlogService = async ({ id, title, description, user }) => {
+  const updateBlog = await Blog.findOneAndUpdate({ _id: id, userId: user }, { title, description }, { new: true });
+  if (updateBlog) {
+    return updateBlog;
+  }
+  throw new Error("Error updating Blog");
   
-  return updateBlog;
 };
 
 export const getUserBlogsSercvice = async (id) => {
@@ -57,8 +59,8 @@ export const getUserBlogsSercvice = async (id) => {
   }
 };
 
-export const deleteBlogService = async (id,user) => {
-  const deleteBlog = await Blog.findOneAndDelete({_id:id,userId:user});
+export const deleteBlogService = async (id, user) => {
+  const deleteBlog = await Blog.findOneAndDelete({ _id: id, userId: user });
   return deleteBlog;
 };
 
@@ -78,19 +80,15 @@ export const dislikeBlogService = async (id, user) => {
   };
 };
 
-export const commentBlogService=async(comment,id)=>{
+export const commentBlogService = async (comment, id) => {
+  const blogs = await Blog.findById(id);
 
-  const blogs=await Blog.findById(id);
-  
-  blogs.comments.push({comment:comment});
+  blogs.comments.push({ comment: comment });
   blogs.save();
   return blogs;
+};
 
-}
-
-export const getBlogCommentService=async(id)=>{
-
-  const commentBlog=await Blog.findById(id);
+export const getBlogCommentService = async (id) => {
+  const commentBlog = await Blog.findById(id);
   return commentBlog.comments;
-
-}
+};
