@@ -88,11 +88,10 @@ export const forgotPassword = async (req, res) => {
 
     if (isemailExist) {
       const code = generateRandomCode();
-      
       const hashedToken = crypto.createHash("sha256").update(code).digest("hex");
     
       await User.findOneAndUpdate({ email: email }, { forgotCode: hashedToken, forgotCodeExpiry });
-      await sendEmail(code);
+      // await sendEmail(code);
       return successMessage(res, 200, true, isemailExist.email, "Verification email has been to this email");
     }
   } catch (error) {
@@ -126,7 +125,9 @@ export const resetUserPasswords = async (req, res) => {
     }
     const { code } = req.params;
     const response = await resetUserPasswordsService(password, confirmPassword, code);
-    if (response = true) {
+  
+    if (response){
+     
       return successMessage(res, 200, true, response, "Password Reset Successfully");
     }
   } catch (error) {

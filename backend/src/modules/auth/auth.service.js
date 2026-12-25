@@ -93,10 +93,11 @@ export const resetUserPasswordsService = async (password, confirmPassword, code)
 
   if (findToReset && isPasswordNotExpired) {
     const ans = await User.findOneAndUpdate(
-      { forgotCode: code },
+      { forgotCode: hashedToken },
       { password: hashedPassword, forgotCode: null, forgotCodeExpiry: null },
       { new: true },
     );
+   
     return true;
   }
 };
