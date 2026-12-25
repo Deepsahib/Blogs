@@ -7,10 +7,11 @@ export const userComment = async (req, res) => {
     const blogId = req.params.id;
     const { user } = req;
     const comments = await userCommentService(comment, blogId, user);
-    return successMessage(res,200,true,comments,"Comment Added successfully");
-    
+    if (comments) {
+      return successMessage(res, 200, true, comments, "Comment Added successfully");
+    }
   } catch (error) {
-    return errorMessage(res,400,false,error.message,"Error fetching comments")
+    return errorMessage(res, 400, false, error.message, "Error fetching comments");
   }
 };
 

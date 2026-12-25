@@ -131,7 +131,7 @@ export const resetUserPasswords = async (req, res) => {
       return successMessage(res, 200, true, response, "Password Reset Successfully");
     }
   } catch (error) {
-    return errorMessage(res, 400, true, error.message, "Not able to reset password");
+    return errorMessage(res, 400, false, error.message, "Not able to reset password");
   }
 };
 

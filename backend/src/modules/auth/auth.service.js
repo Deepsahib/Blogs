@@ -97,7 +97,10 @@ export const resetUserPasswordsService = async (password, confirmPassword, code)
       { password: hashedPassword, forgotCode: null, forgotCodeExpiry: null },
       { new: true },
     );
+    if(ans){
+      return true;
+    }
    
-    return true;
+    
   }
 };
