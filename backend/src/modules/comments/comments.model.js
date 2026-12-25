@@ -8,7 +8,7 @@ const commentModel=new mongoose.Schema({
     },
     blogId:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"Blog"
+        ref:"Blogs"
     },
     text:{
         type:String

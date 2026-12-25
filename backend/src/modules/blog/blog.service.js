@@ -34,7 +34,11 @@ export const getAllBlogsService = async (id, page, limit) => {
 
 export const getBlogsByIdService = async (id) => {
   const response = await Blog.findById(id);
-  return response;
+  if(response){
+    return response;
+  }
+  throw new Error("Error Getting Blogs");
+  
 };
 
 export const updateBlogService = async ({ id, title, description,user }) => {

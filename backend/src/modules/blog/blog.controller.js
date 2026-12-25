@@ -63,7 +63,7 @@ export const getBlogById = async (req, res) => {
       return successMessage(res, 200, true, blogById, "Your blog has been fetched");
     }
   } catch (error) {
-    return console.error(res, 400, false, error.message, "Error fetching your blogs");
+    return console.error(res, 404, false, error.message, "Error fetching your blogs");
   }
 };
 
