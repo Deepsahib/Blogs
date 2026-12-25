@@ -19,7 +19,7 @@ const Navbar = () => {
 
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-gray-200/70 bg-white/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 w-full border-b border-[#e9e5dc] bg-[#f7f5f0]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
         <h1
           onClick={() => navigate("/")}

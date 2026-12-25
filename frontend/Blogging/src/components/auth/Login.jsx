@@ -70,7 +70,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbfbfd] font-sans text-[#1d1d1f]">
+    <div className="min-h-screen bg-[#f7f5f0] font-sans text-[#24231f]">
       <GoogleLogin
         onSuccess={(credentialResponse) => {}}
         onError={() => {
@@ -84,7 +84,7 @@ const Login = () => {
             onClick={() => {
               navigate("/");
             }}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-sm font-semibold text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#292823] text-sm font-semibold text-white"
           >
             S
           </div>
@@ -134,7 +134,7 @@ const Login = () => {
                 type="email"
                 autoComplete="email"
                 placeholder="name@example.com"
-                className="w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-[15px] text-[15px] text-[#1d1d1f] outline-none transition-all duration-200 placeholder:text-[#a1a1a6] hover:border-[#a1a1a6] focus:border-[#0071e3] focus:ring-[3px] focus:ring-[#0071e3]/10"
+                className="w-full rounded-xl border border-[#e3ded4] bg-white/85 px-4 py-[15px] text-[15px] text-[#24231f] outline-none transition-all duration-200 placeholder:text-[#a1a1a6] hover:border-[#cfc8ba] focus:border-[#9b9589] focus:ring-[3px] focus:ring-[#e7e1d5]"
               />
 
               {errors.email && <p className="mt-2 text-xs text-red-500">{errors.email}</p>}
@@ -154,7 +154,7 @@ const Login = () => {
                 type={showpassword ? "text" : "password"}
                 autoComplete="current-password"
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-[15px] text-[15px] text-[#1d1d1f] outline-none transition-all duration-200 placeholder:text-[#a1a1a6] hover:border-[#a1a1a6] focus:border-[#0071e3] focus:ring-[3px] focus:ring-[#0071e3]/10"
+                className="w-full rounded-xl border border-[#e3ded4] bg-white/85 px-4 py-[15px] text-[15px] text-[#24231f] outline-none transition-all duration-200 placeholder:text-[#a1a1a6] hover:border-[#cfc8ba] focus:border-[#9b9589] focus:ring-[3px] focus:ring-[#e7e1d5]"
               />
               <button
                 onClick={() => {
@@ -170,7 +170,7 @@ const Login = () => {
             {/* Sign In Button */}
             <button
               type="submit"
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] px-5 py-[15px] text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#38383c] active:scale-[0.99]"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#292823] px-5 py-[15px] text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#45433c] active:scale-[0.99]"
             >
               Continue
               <span className="text-lg font-light">→</span>
@@ -184,7 +184,7 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => navigate("/register")}
-                className="font-medium text-[#0071e3] transition-colors hover:text-[#0077ed] hover:underline"
+                className="font-medium text-[#746b5c] transition-colors hover:text-[#45433c] hover:underline"
               >
                 Create an account
               </button>

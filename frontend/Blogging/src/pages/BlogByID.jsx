@@ -33,7 +33,7 @@ const BlogByID = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="h-10 w-10 border-4 border-gray-200 border-t-black rounded-full animate-spin"></div>
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#e5e0d6] border-t-[#292823]"></div>
       </div>
     );
   }
@@ -62,45 +62,46 @@ async function getBlogComment(){
 }
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] px-4 py-6 sm:px-6 sm:py-10 lg:py-14">
-      <main className="mx-auto max-w-6xl">
-        <article className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_18px_55px_-38px_rgba(15,23,42,0.45)] sm:rounded-[1.75rem]">
-          <div className="relative h-[220px] overflow-hidden bg-gray-200 sm:h-[360px] lg:h-[440px]">
+    <div className="min-h-screen bg-[#f7f5f0] px-4 py-10 sm:px-6 sm:py-14">
+      <main className="mx-auto max-w-5xl">
+        <article>
+          <div className="relative h-[240px] overflow-hidden rounded-[1.5rem] bg-[#eeeae2] shadow-[0_24px_70px_-45px_rgba(54,48,37,0.35)] sm:h-[380px] sm:rounded-[2rem] lg:h-[460px]">
             <img
               src={data.imageUrl}
               alt={data.title}
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
           </div>
 
-          <div className="px-5 py-7 sm:px-10 sm:py-10 lg:px-16 lg:py-14">
-            <div className="mx-auto max-w-3xl">
-              {data.category && (
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-indigo-600">
-                  {data.category}
-                </p>
-              )}
-              <h1 className="text-[2rem] font-bold leading-[1.12] tracking-[-0.035em] text-gray-950 sm:text-5xl">
-                {data.title}
-              </h1>
-              <div className="my-7 h-px w-full bg-gray-100 sm:my-9" />
-              <p className="whitespace-pre-wrap break-words text-base leading-8 text-gray-600 sm:text-lg sm:leading-9">
-                {data.description}
-              </p>
-            </div>
+          <div className="mx-auto max-w-3xl px-1 pt-9 sm:pt-12">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#8c8375]">
+              The Journal
+            </p>
+            {data.category && (
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e0d6] bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-[#746b5c]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9b8d76]" />
+                {data.category}
+              </span>
+            )}
+            <h1 className="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#24231f] sm:text-6xl">
+              {data.title}
+            </h1>
+            <div className="my-7 h-px w-14 bg-[#b8ad9a] sm:my-9" />
+            <p className="whitespace-pre-wrap break-words text-[17px] leading-[1.9] text-[#5f5b54] sm:text-lg sm:leading-[2]">
+              {data.description}
+            </p>
           </div>
         </article>
 
-        <section className="mx-auto mt-6 max-w-3xl rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_16px_45px_-35px_rgba(15,23,42,0.4)] sm:mt-8 sm:p-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mx-auto mt-14 max-w-3xl border-t border-[#e5e0d6] pt-9 sm:mt-20 sm:pt-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Discussion</p>
-              <div className="mt-1 flex items-center gap-2.5">
-                <h2 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c8375]">Reader notes</p>
+              <div className="mt-2 flex items-center gap-2.5">
+                <h2 className="text-xl font-semibold tracking-tight text-[#292823] sm:text-2xl">
                   Join the conversation
                 </h2>
-                <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600">
+                <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-[#eeeae2] px-2 py-1 text-xs font-semibold text-[#746b5c]">
                   {blogComments.length}
                 </span>
               </div>
@@ -108,26 +109,26 @@ async function getBlogComment(){
             <button
               type="button"
               onClick={handleComments}
-              className="w-full shrink-0 rounded-xl bg-gray-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100 sm:w-auto"
+              className="w-full shrink-0 rounded-full bg-[#292823] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#45433c] focus:outline-none focus:ring-4 focus:ring-[#e7e1d5] sm:w-auto"
             >
-              Add a comment
+              Share a thought
             </button>
           </div>
           
 
           {showcomments && (
-            <form onSubmit={handleCommentSubmit} className="mt-6 flex flex-col gap-3 border-t border-gray-100 pt-6 sm:flex-row">
+            <form onSubmit={handleCommentSubmit} className="mt-6 flex flex-col gap-3 border-t border-[#e9e5dc] pt-6 sm:flex-row">
               <input
                 value={comment}
                 name="comment"
                 onChange={handleCommentChange}
                 type="text"
                 placeholder="Share your thoughts..."
-                className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-50"
+                className="min-w-0 flex-1 rounded-full border border-[#e3ded4] bg-white/75 px-5 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#9b9589] focus:bg-white focus:ring-4 focus:ring-[#e7e1d5]"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100"
+                className="shrink-0 rounded-full bg-[#292823] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#45433c] focus:outline-none focus:ring-4 focus:ring-[#e7e1d5]"
               >
                 Post comment
               </button>
@@ -135,27 +136,28 @@ async function getBlogComment(){
           )}
 
           {blogComments.length > 0 ? (
-            <div className="mt-7 space-y-3">
+            <div className="mt-6 divide-y divide-[#e9e5dc]">
               {blogComments.map((a, index) => {
                 const userName = a.userId?.userName || "Anonymous";
                 const initial = userName.charAt(0).toUpperCase();
 
                 return (
-                  <div key={index} className="flex gap-3 rounded-xl border border-gray-100 bg-gray-50/70 px-4 py-4">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xs font-bold text-white">
+                  <div key={index} className="flex gap-4 py-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7e1d5] text-xs font-bold text-[#45433c]">
                       {initial}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-900">{userName}</p>
-                      <p className="mt-1 break-words text-sm leading-6 text-gray-600">{a.text}</p>
+                      <p className="text-sm font-semibold text-[#292823]">{userName}</p>
+                      <p className="mt-1 break-words text-sm leading-6 text-[#5f5b54]">{a.text}</p>
                     </div>
                   </div>
                 );
               })}
             </div>
           ) : (
-            <div className="mt-7 rounded-xl border border-dashed border-gray-200 px-5 py-8 text-center">
-              <p className="text-sm text-gray-500">No comments yet. Start the conversation.</p>
+            <div className="mt-6 rounded-2xl border border-dashed border-[#dcd5c9] px-5 py-9 text-center">
+              <p className="text-sm font-medium text-[#746b5c]">No comments yet.</p>
+              <p className="mt-1 text-sm text-[#8c8375]">Be the first to share a thought.</p>
             </div>
           )}
         </section>

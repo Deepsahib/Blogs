@@ -6,23 +6,23 @@ const styles = {
   page: {
     minHeight: "100vh",
     padding: "48px 20px",
-    background: "linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%)",
+    background: "#f7f5f0",
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif",
   },
   card: {
     width: "100%",
-    maxWidth: "720px",
+    maxWidth: "640px",
     margin: "0 auto",
-    padding: "40px",
+    padding: "32px",
     boxSizing: "border-box",
     backgroundColor: "#ffffff",
-    border: "1px solid #e2e8f0",
+    border: "1px solid #e9e5dc",
     borderRadius: "24px",
-    boxShadow: "0 20px 50px rgba(30, 41, 59, 0.1)",
+    boxShadow: "0 20px 50px rgba(54, 48, 37, 0.08)",
   },
   eyebrow: {
     margin: "0 0 10px",
-    color: "#6366f1",
+    color: "#746b5c",
     fontSize: "13px",
     fontWeight: 700,
     letterSpacing: "0.12em",
@@ -30,13 +30,13 @@ const styles = {
   },
   title: {
     margin: "0",
-    color: "#0f172a",
+    color: "#24231f",
     fontSize: "clamp(28px, 5vw, 40px)",
     lineHeight: 1.15,
   },
   intro: {
     margin: "12px 0 32px",
-    color: "#64748b",
+    color: "#77746d",
     fontSize: "16px",
     lineHeight: 1.6,
   },
@@ -47,7 +47,7 @@ const styles = {
     marginBottom: "22px",
   },
   label: {
-    color: "#334155",
+    color: "#45433c",
     fontSize: "14px",
     fontWeight: 700,
   },
@@ -55,9 +55,9 @@ const styles = {
     width: "100%",
     boxSizing: "border-box",
     padding: "14px 16px",
-    color: "#0f172a",
-    backgroundColor: "#f8fafc",
-    border: "1px solid #cbd5e1",
+    color: "#24231f",
+    backgroundColor: "#faf9f6",
+    border: "1px solid #e3ded4",
     borderRadius: "12px",
     outline: "none",
     fontSize: "15px",
@@ -68,15 +68,15 @@ const styles = {
     alignItems: "center",
     gap: "14px",
     padding: "16px",
-    backgroundColor: "#f8fafc",
-    border: "1px dashed #a5b4fc",
+    backgroundColor: "#faf9f6",
+    border: "1px dashed #cfc8ba",
     borderRadius: "12px",
   },
   fileButton: {
     flexShrink: 0,
     padding: "10px 14px",
-    color: "#4338ca",
-    backgroundColor: "#eef2ff",
+    color: "#45433c",
+    backgroundColor: "#eeeae2",
     borderRadius: "9px",
     fontSize: "14px",
     fontWeight: 700,
@@ -84,7 +84,7 @@ const styles = {
   },
   fileName: {
     overflow: "hidden",
-    color: "#64748b",
+    color: "#77746d",
     fontSize: "14px",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -94,10 +94,10 @@ const styles = {
     marginTop: "8px",
     padding: "15px 20px",
     color: "#ffffff",
-    background: "linear-gradient(135deg, #6366f1, #4f46e5)",
+    background: "#292823",
     border: 0,
     borderRadius: "12px",
-    boxShadow: "0 8px 18px rgba(79, 70, 229, 0.25)",
+    boxShadow: "0 8px 18px rgba(54, 48, 37, 0.16)",
     fontSize: "15px",
     fontWeight: 700,
     cursor: "pointer",
@@ -192,7 +192,7 @@ const CreateBlog = () => {
             </div>
 
             <div>
-              <select onChange={handleDataChange} value={data.category} name="category" id="">
+              <select onChange={handleDataChange} value={data.category} name="category" id="" style={styles.input}>
                 <option value="option">Select Option</option>
                 <option value="Technology">Technology</option>
                 <option value="Fashion">Fashion</option>

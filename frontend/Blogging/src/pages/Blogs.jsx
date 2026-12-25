@@ -18,6 +18,7 @@ const Blogs = () => {
   async function getUserBlogs() {
     try {
       const userBlogs = await getUserBlogsService();
+      console.log("user blog are",userBlogs);
       setdata(userBlogs.data);
     } catch (error) {
       toast.error(error.data);
@@ -76,13 +77,13 @@ const Blogs = () => {
     
 
   return (
-    <div className="min-h-screen bg-gray-50 px-5 py-10 sm:px-10">
+    <div className="min-h-screen bg-[#f7f5f0] px-5 py-10 sm:px-10">
       <Toaster />
 
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-10">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-indigo-600">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-[#746b5c]">
             Dashboard
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">
@@ -98,7 +99,7 @@ const Blogs = () => {
           {data.map((item) => (
             <div
               key={item._id}
-              className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
+              className="overflow-hidden rounded-2xl border border-[#e9e5dc] bg-white/90 transition-shadow hover:shadow-[0_18px_50px_-30px_rgba(54,48,37,0.28)]"
             >
               <div className="h-56 overflow-hidden bg-gray-100">
                 <img
@@ -120,7 +121,7 @@ const Blogs = () => {
                 <div className="flex gap-3 border-t border-gray-100 pt-4">
                   <button
                     onClick={() => handleEditBlog(item)}
-                    className="flex-1 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                    className="flex-1 rounded-lg bg-[#292823] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#45433c]"
                   >
                     Edit Blog
                   </button>
@@ -133,16 +134,21 @@ const Blogs = () => {
             </div>
           ))}
         </div>
-{opendelete && <div>
-  <h1>Are you really want to this delete this   </h1>
-  <button onClick={hanldeBlogDelete}>Yes</button>
-  <button onClick={()=>setopendelete(false)}>Cancel</button>
-  </div>}
+{opendelete && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#292823]/35 px-4 backdrop-blur-sm">
+  <div className="w-full max-w-sm rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-6 shadow-2xl">
+    <h1 className="text-lg font-semibold tracking-tight text-gray-900">Delete this blog?</h1>
+    <p className="mt-2 text-sm leading-6 text-gray-500">This action cannot be undone.</p>
+    <div className="mt-6 flex justify-end gap-2">
+      <button className="rounded-xl border border-[#e3ded4] px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-[#f7f5f0]" onClick={()=>setopendelete(false)}>Cancel</button>
+      <button className="rounded-xl bg-[#292823] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#45433c]" onClick={hanldeBlogDelete}>Delete blog</button>
+    </div>
+  </div>
+</div>}
 
         {/* Edit Modal */}
         {open && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
-            <div className="w-full max-w-lg rounded-2xl bg-white p-7 shadow-2xl">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#292823]/35 px-4 backdrop-blur-sm">
+            <div className="w-full max-w-lg rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-7 shadow-2xl">
               <div className="mb-7">
                 <h2 className="text-2xl font-bold text-gray-900">
                   Edit your Blog
@@ -163,7 +169,7 @@ const Blogs = () => {
                     value={values.title}
                     type="text"
                     placeholder="Enter blog title"
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-50"
+                    className="w-full rounded-xl border border-[#e3ded4] bg-[#faf9f6] px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#9b9589] focus:bg-white focus:ring-4 focus:ring-[#e7e1d5]"
                   />
                 </div>
 
@@ -177,7 +183,7 @@ const Blogs = () => {
                     value={values.description}
                     rows="6"
                     placeholder="Write your blog description..."
-                    className="w-full resize-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-50"
+                    className="w-full resize-none rounded-xl border border-[#e3ded4] bg-[#faf9f6] px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#9b9589] focus:bg-white focus:ring-4 focus:ring-[#e7e1d5]"
                   />
                 </div>
 
@@ -185,14 +191,14 @@ const Blogs = () => {
                   <button
                     type="button"
                     onClick={() => setopen(false)}
-                    className="flex-1 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                    className="flex-1 rounded-xl border border-[#e3ded4] px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-[#f7f5f0]"
                   >
                     Cancel
                   </button>
 
                   <button
                     type="submit"
-                    className="flex-1 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                    className="flex-1 rounded-xl bg-[#292823] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#45433c]"
                   >
                     Save Changes
                   </button>

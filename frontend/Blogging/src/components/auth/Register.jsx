@@ -57,10 +57,10 @@ const Register = () => {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-200 hover:border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900";
+    "w-full rounded-xl border border-[#e3ded4] bg-white/85 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-200 hover:border-[#cfc8ba] focus:border-[#9b9589] focus:ring-1 focus:ring-[#9b9589]";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-5 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-[#f7f5f0] px-5 py-12">
       <Toaster position="top-right" />
 
       <div className="w-full max-w-[440px]">
@@ -79,7 +79,7 @@ const Register = () => {
         </div>
 
         {/* Form Card */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-7 shadow-[0_4px_30px_rgba(0,0,0,0.025)] sm:p-9">
+        <div className="rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-7 shadow-[0_4px_30px_rgba(54,48,37,0.04)] sm:p-9">
           <form
             onSubmit={handleFormSubmit}
             className="space-y-5"
@@ -150,7 +150,7 @@ const Register = () => {
             {/* Submit */}
             <button
               type="submit"
-              className="mt-2 w-full rounded-lg bg-gray-900 px-4 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:bg-gray-800 active:scale-[0.99]"
+              className="mt-2 w-full rounded-xl bg-[#292823] px-4 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#45433c] active:scale-[0.99]"
             >
               {loading?<h1>Creating</h1>:<h1>Create Account</h1>}
             </button>

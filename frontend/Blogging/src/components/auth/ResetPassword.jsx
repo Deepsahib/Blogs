@@ -66,7 +66,7 @@ const ResetPassword = () => {
           justify-content: center;
           box-sizing: border-box;
           padding: 48px 20px;
-          background: #fafafa;
+          background: #f7f5f0;
           color: #111827;
           font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
@@ -80,7 +80,7 @@ const ResetPassword = () => {
           align-items: center;
           justify-content: center;
           border-radius: 50%;
-          background: #111827;
+          background: #292823;
           color: #fff;
         }
         .rp-heading h1, .rp-invalid h1 {
@@ -97,11 +97,11 @@ const ResetPassword = () => {
         }
         .rp-card {
           box-sizing: border-box;
-          border: 1px solid #e5e7eb;
+          border: 1px solid #e9e5dc;
           border-radius: 16px;
           background: #fff;
           padding: 36px;
-          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.025);
+          box-shadow: 0 4px 30px rgba(54, 48, 37, 0.04);
         }
         .rp-form { display: flex; flex-direction: column; gap: 20px; }
         .rp-field label {
@@ -114,9 +114,9 @@ const ResetPassword = () => {
         .rp-input {
           width: 100%;
           box-sizing: border-box;
-          border: 1px solid #e5e7eb;
-          border-radius: 8px;
-          background: #fff;
+          border: 1px solid #e3ded4;
+          border-radius: 12px;
+          background: #fffefa;
           padding: 12px 16px;
           color: #111827;
           font: inherit;
@@ -125,10 +125,10 @@ const ResetPassword = () => {
           transition: border-color 150ms ease, box-shadow 150ms ease;
         }
         .rp-input::placeholder { color: #9ca3af; }
-        .rp-input:hover { border-color: #d1d5db; }
+        .rp-input:hover { border-color: #cfc8ba; }
         .rp-input:focus {
-          border-color: #111827;
-          box-shadow: 0 0 0 1px #111827;
+          border-color: #9b9589;
+          box-shadow: 0 0 0 1px #9b9589;
         }
         .rp-toggle {
           display: inline-flex;
@@ -147,8 +147,8 @@ const ResetPassword = () => {
         .rp-submit {
           width: 100%;
           border: 0;
-          border-radius: 8px;
-          background: #111827;
+          border-radius: 12px;
+          background: #292823;
           padding: 14px 16px;
           color: #fff;
           font: inherit;
@@ -157,16 +157,16 @@ const ResetPassword = () => {
           cursor: pointer;
           transition: background 150ms ease, transform 100ms ease;
         }
-        .rp-submit:hover { background: #1f2937; }
+        .rp-submit:hover { background: #45433c; }
         .rp-submit:active { transform: scale(0.99); }
         .rp-invalid {
           box-sizing: border-box;
-          border: 1px solid #e5e7eb;
+          border: 1px solid #e9e5dc;
           border-radius: 16px;
           background: #fff;
           padding: 40px;
           text-align: center;
-          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.025);
+          box-shadow: 0 4px 30px rgba(54, 48, 37, 0.04);
         }
         .rp-invalid-icon {
           width: 48px;
