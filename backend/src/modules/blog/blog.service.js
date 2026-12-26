@@ -45,8 +45,7 @@ export const updateBlogService = async ({ id, title, description, user }) => {
   if (updateBlog) {
     return updateBlog;
   }
-  throw new Error("Error updating Blog");
-  
+   return false;
 };
 
 export const getUserBlogsSercvice = async (id) => {
@@ -61,7 +60,10 @@ export const getUserBlogsSercvice = async (id) => {
 
 export const deleteBlogService = async (id, user) => {
   const deleteBlog = await Blog.findOneAndDelete({ _id: id, userId: user });
-  return deleteBlog;
+   if(deleteBlog){
+    return deleteBlog;
+   }
+   return false;
 };
 
 export const likeUserBlogService = async (id, user) => {
