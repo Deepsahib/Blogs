@@ -18,7 +18,6 @@ const Blogs = () => {
   async function getUserBlogs() {
     try {
       const userBlogs = await getUserBlogsService();
-      console.log("user blog are",userBlogs);
       setdata(userBlogs.data);
     } catch (error) {
       toast.error(error.data);
@@ -94,9 +93,13 @@ const Blogs = () => {
           </p>
         </div>
 
+
         {/* Blog Cards */}
+        {data.length==0 && <h1>No blogs found</h1> }
+        
+
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((item) => (
+          {data && data.map((item) => (
             <div
               key={item._id}
               className="overflow-hidden rounded-2xl border border-[#e9e5dc] bg-white/90 transition-shadow hover:shadow-[0_18px_50px_-30px_rgba(54,48,37,0.28)]"
