@@ -9,7 +9,7 @@ const BlogByID = () => {
   const [showcomments, setshowcomments] = useState(false);
   const [comment, setcomment] = useState("");
   const [blogComments, setblogComments] = useState([]);
-  const [page, setpage] = useState(1)
+  const [page, setpage] = useState(1);
 
   const { id } = useParams();
 
@@ -28,8 +28,11 @@ const BlogByID = () => {
 
   useEffect(() => {
     getBlogsById();
+  }, [id]);
+  
+  useEffect(() => {
     getBlogComment();
-  }, [id,page]);
+  }, [page]);
 
   if (loading) {
     return (
@@ -45,39 +48,33 @@ const BlogByID = () => {
     setshowcomments(true);
   }
 
-  function handleCommentChange(e){
-    setcomment(e.target.value)
-  }
-  
-  async function handleCommentSubmit(e){
-    e.preventDefault();
-    const commentBlog=await commentBlogService(id,comment);
-    toast.success(commentBlog.message);
-    setcomment("")
-    getBlogComment(); 
+  function handleCommentChange(e) {
+    setcomment(e.target.value);
   }
 
-async function getBlogComment(){
-   const getBlogComment=await getBlogCommentService(id,page,10);
-   setblogComments(getBlogComment.data);
-}
+  async function handleCommentSubmit(e) {
+    e.preventDefault();
+    const commentBlog = await commentBlogService(id, comment);
+    toast.success(commentBlog.message);
+    setcomment("");
+    getBlogComment();
+  }
+
+  async function getBlogComment() {
+    const getBlogComment = await getBlogCommentService(id, page, 10);
+    setblogComments(getBlogComment.data);
+  }
 
   return (
     <div className="min-h-screen bg-[#f7f5f0] px-4 py-10 sm:px-6 sm:py-14">
       <main className="mx-auto max-w-5xl">
         <article>
           <div className="relative h-[240px] overflow-hidden rounded-[1.5rem] bg-[#eeeae2] shadow-[0_24px_70px_-45px_rgba(54,48,37,0.35)] sm:h-[380px] sm:rounded-[2rem] lg:h-[460px]">
-            <img
-              src={data.imageUrl}
-              alt={data.title}
-              className="h-full w-full object-cover"
-            />
+            <img src={data.imageUrl} alt={data.title} className="h-full w-full object-cover" />
           </div>
 
           <div className="mx-auto max-w-3xl px-1 pt-9 sm:pt-12">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#8c8375]">
-              The Journal
-            </p>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#8c8375]">The Journal</p>
             {data.category && (
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e0d6] bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-[#746b5c]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9b8d76]" />
@@ -115,10 +112,12 @@ async function getBlogComment(){
               Share a thought
             </button>
           </div>
-          
 
           {showcomments && (
-            <form onSubmit={handleCommentSubmit} className="mt-6 flex flex-col gap-3 border-t border-[#e9e5dc] pt-6 sm:flex-row">
+            <form
+              onSubmit={handleCommentSubmit}
+              className="mt-6 flex flex-col gap-3 border-t border-[#e9e5dc] pt-6 sm:flex-row"
+            >
               <input
                 value={comment}
                 name="comment"
@@ -135,7 +134,7 @@ async function getBlogComment(){
               </button>
             </form>
           )}
-       
+
           {blogComments.comments.length > 0 ? (
             <div className="mt-6 divide-y divide-[#e9e5dc]">
               {blogComments.comments.map((a, index) => {
@@ -154,9 +153,15 @@ async function getBlogComment(){
                   </div>
                 );
               })}
-              <button onClick={()=>setpage((prev)=>prev+1)} className="gap-3 mr-2">Next</button>
-              <button>Showing {page} out of {blogComments.totalPages} </button>
-              <button onClick={()=>setpage((prev)=>prev-1)}>Prev</button>
+              {blogComments.hasNextPage && (
+                <button onClick={() => setpage((prev) => prev + 1)} className="gap-3 mr-2">
+                  Next
+                </button>
+              )}
+              <button>
+                Showing {page} out of {blogComments.totalPages}{" "}
+              </button>
+              <button onClick={() => setpage((prev) => prev - 1)}>Prev</button>
             </div>
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-[#dcd5c9] px-5 py-9 text-center">
