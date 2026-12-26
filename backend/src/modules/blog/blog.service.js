@@ -37,7 +37,7 @@ export const getBlogsByIdService = async (id) => {
   if (response) {
     return response;
   }
-  throw new Error("Error Getting Blogs");
+   return false;
 };
 
 export const updateBlogService = async ({ id, title, description, user }) => {

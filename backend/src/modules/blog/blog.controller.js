@@ -1,5 +1,5 @@
 import { uploadToImagekit } from "../../config/ImageKit/imagekitImageuploader.js";
-import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
+import { errorMessage, NotFound, successMessage } from "../../config/responsehandlers/errorhandler.js";
 import Blog from "./blog.model.js";
 import {
   commentBlogService,
@@ -61,6 +61,9 @@ export const getBlogById = async (req, res) => {
     const blogById = await getBlogsByIdService(id);
     if (blogById) {
       return successMessage(res, 200, true, blogById, "Your blog has been fetched");
+    }
+    if(!blogById){
+      return NotFound(res,400)
     }
   } catch (error) {
     return errorMessage(res, 404, false, error.message, "Error fetching your blogs");

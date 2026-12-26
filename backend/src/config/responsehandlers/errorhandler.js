@@ -19,3 +19,10 @@ export const notValidRequest=(res,status)=>{
    message:"Not a valid request"
  })
 }
+
+export const NotFound=(res,status)=>{
+ return res.status(status).json({
+  success:false,
+  message:"Error",
+ })
+}
