@@ -1,3 +1,4 @@
+import Comment from "../comments/comments.model.js";
 import Blog from "./blog.model.js";
 
 export const createBlogService = async ({ title, description, category, imagekitImageUrl, user }) => {
@@ -60,6 +61,11 @@ export const getUserBlogsSercvice = async (id) => {
 
 export const deleteBlogService = async (id, user) => {
   const deleteBlog = await Blog.findOneAndDelete({ _id: id, userId: user });
+  if(deleteBlog){
+     const deleteBlogComments=await Comment.deleteMany({blogId:id});
+     console.log("fixed this code",deleteBlogComments)
+  }
+  
    if(deleteBlog){
     return deleteBlog;
    }

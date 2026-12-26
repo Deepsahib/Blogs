@@ -101,7 +101,7 @@ export const deleteUserBlogs = async (req, res) => {
   try {
     const { id } = req.params;
     const {user}=req;
-    const deleteBlogs = await deleteBlogService(id,user);\
+    const deleteBlogs = await deleteBlogService(id,user);
     if(!deleteBlogs){
       return NotFound(res,404);
     }
