@@ -19,5 +19,16 @@ export const getUserCommentsServcice = async (blogId,page,limit) => {
     const skip = (page - 1) * limit;
 
   const getBlogsComments = await Comment.find({ blogId }).populate("userId", "userName").skip(skip).limit(limit).sort({createdAt:-1});
-  return getBlogsComments;
+
+  const totalDocuments=await Comment.countDocuments({blogId});
+const totalPages = Math.ceil(totalDocuments / limit);
+const hasNextPage = page < totalPages;
+
+
+  return {
+    comments:getBlogsComments,
+    totalDocuments,
+    totalPages,
+    hasNextPage
+  };
 };
