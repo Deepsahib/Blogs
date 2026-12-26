@@ -29,6 +29,7 @@ const hasNextPage = page < totalPages;
     comments:getBlogsComments,
     totalDocuments,
     totalPages,
-    hasNextPage
+    hasNextPage,
+    currentPage:page
   };
 };

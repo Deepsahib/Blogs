@@ -18,8 +18,10 @@ export const userComment = async (req, res) => {
 export const getBlogComments = async (req, res) => {
   try {
     const blogId = req.params.id;
-    const {page,limit}=req.query;
-    const userBlogComments = await getUserCommentsServcice(blogId,page,limit);
+    const page = Number(req.query.page) || 1;
+    const limit = Number(req.query.limit) || 10;
+
+    const userBlogComments = await getUserCommentsServcice(blogId, page, limit);
     if (userBlogComments) {
       return successMessage(res, 200, true, userBlogComments, "Successfully fetched comments");
     }
