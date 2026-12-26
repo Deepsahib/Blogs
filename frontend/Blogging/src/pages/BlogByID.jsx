@@ -9,7 +9,8 @@ const BlogByID = () => {
   const [showcomments, setshowcomments] = useState(false);
   const [comment, setcomment] = useState("");
   const [blogComments, setblogComments] = useState([]);
-  
+  const [page, setpage] = useState(1)
+
   const { id } = useParams();
 
   async function getBlogsById() {
@@ -28,7 +29,7 @@ const BlogByID = () => {
   useEffect(() => {
     getBlogsById();
     getBlogComment();
-  }, [id]);
+  }, [id,page]);
 
   if (loading) {
     return (
@@ -57,9 +58,8 @@ const BlogByID = () => {
   }
 
 async function getBlogComment(){
-   const getBlogComment=await getBlogCommentService(id,1,1);
-
-   setblogComments(getBlogComment.data.comments);
+   const getBlogComment=await getBlogCommentService(id,page,10);
+   setblogComments(getBlogComment.data);
 }
 
   return (
@@ -103,7 +103,7 @@ async function getBlogComment(){
                   Join the conversation
                 </h2>
                 <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-[#eeeae2] px-2 py-1 text-xs font-semibold text-[#746b5c]">
-                  {blogComments.length}
+                  {/* {blogComments.comments.length} */}
                 </span>
               </div>
             </div>
@@ -135,10 +135,10 @@ async function getBlogComment(){
               </button>
             </form>
           )}
-
-          {blogComments.length > 0 ? (
+       
+          {blogComments.comments.length > 0 ? (
             <div className="mt-6 divide-y divide-[#e9e5dc]">
-              {blogComments.map((a, index) => {
+              {blogComments.comments.map((a, index) => {
                 const userName = a.userId?.userName || "Anonymous";
                 const initial = userName.charAt(0).toUpperCase();
 
@@ -154,6 +154,9 @@ async function getBlogComment(){
                   </div>
                 );
               })}
+              <button onClick={()=>setpage((prev)=>prev+1)} className="gap-3 mr-2">Next</button>
+              <button>Showing {page} out of {blogComments.totalPages} </button>
+              <button onClick={()=>setpage((prev)=>prev-1)}>Prev</button>
             </div>
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-[#dcd5c9] px-5 py-9 text-center">
