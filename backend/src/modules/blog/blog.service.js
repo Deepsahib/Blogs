@@ -63,12 +63,8 @@ export const deleteBlogService = async (id, user) => {
   const deleteBlog = await Blog.findOneAndDelete({ _id: id, userId: user });
   if(deleteBlog){
      const deleteBlogComments=await Comment.deleteMany({blogId:id});
-     console.log("fixed this code",deleteBlogComments)
+    return deleteBlog
   }
-  
-   if(deleteBlog){
-    return deleteBlog;
-   }
    return false;
 };
 

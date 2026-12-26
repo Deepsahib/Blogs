@@ -57,7 +57,7 @@ const BlogByID = () => {
   }
 
 async function getBlogComment(){
-   const getBlogComment=await getBlogCommentService(id);
+   const getBlogComment=await getBlogCommentService(id,1,1);
    setblogComments(getBlogComment.data);
 }
 

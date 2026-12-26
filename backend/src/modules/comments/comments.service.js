@@ -15,7 +15,9 @@ export const userCommentService = async (text, blogId, userId) => {
  
 };
 
-export const getUserCommentsServcice = async (blogId) => {
-  const getBlogsComments = await Comment.find({ blogId }).populate("userId", "userName");
+export const getUserCommentsServcice = async (blogId,page,limit) => {
+    const skip = (page - 1) * limit;
+
+  const getBlogsComments = await Comment.find({ blogId }).populate("userId", "userName").skip(skip).limit(limit).sort({createdAt:-1});
   return getBlogsComments;
 };

@@ -41,7 +41,8 @@ export const commentBlogService=async(id,comment)=>{
   return response.data;
 }
 
-export const getBlogCommentService=async(id)=>{
-const response=await api.get(`api/v1/comment/get-blog-comment/${id}`);
+export const getBlogCommentService=async(id,page,limit)=>{
+  console.log(page,limit);
+const response=await api.get(`api/v1/comment/get-blog-comment/${id}?page=${page}&limit=${limit}`);
 return response.data
 }

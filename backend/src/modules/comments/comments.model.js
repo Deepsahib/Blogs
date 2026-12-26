@@ -13,7 +13,7 @@ const commentModel=new mongoose.Schema({
     text:{
         type:String
     }
-}) 
+},{timestamps:true}) 
 
 const Comment=new mongoose.model("Comment",commentModel);
 export default Comment;
