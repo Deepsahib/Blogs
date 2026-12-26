@@ -8,8 +8,15 @@ const BlogByID = () => {
   const [loading, setloading] = useState(true);
   const [showcomments, setshowcomments] = useState(false);
   const [comment, setcomment] = useState("");
-  const [blogComments, setblogComments] = useState([]);
+  const [blogComments, setblogComments] = useState({
+    comments: [],
+    totalPages: 0,
+    hasNextPage: false,
+    totalDocuments: 0,
+    currentPage: 1,
+  });
   const [page, setpage] = useState(1);
+  const [commentLoading, setcommentLoading] = useState(false)
 
   const { id } = useParams();
 
@@ -29,7 +36,7 @@ const BlogByID = () => {
   useEffect(() => {
     getBlogsById();
   }, [id]);
-  
+
   useEffect(() => {
     getBlogComment();
   }, [page]);
@@ -61,8 +68,16 @@ const BlogByID = () => {
   }
 
   async function getBlogComment() {
-    const getBlogComment = await getBlogCommentService(id, page, 10);
+    setcommentLoading(true)
+  try {   
+      const getBlogComment = await getBlogCommentService(id, page, 10);
     setblogComments(getBlogComment.data);
+  } catch (error) {
+    
+  }
+  finally{
+setcommentLoading(false);
+  }
   }
 
   return (
@@ -135,7 +150,7 @@ const BlogByID = () => {
             </form>
           )}
 
-          {blogComments.comments.length > 0 ? (
+          {blogComments.comments && blogComments.comments.length > 0 ? (
             <div className="mt-6 divide-y divide-[#e9e5dc]">
               {blogComments.comments.map((a, index) => {
                 const userName = a.userId?.userName || "Anonymous";
@@ -154,14 +169,14 @@ const BlogByID = () => {
                 );
               })}
               {blogComments.hasNextPage && (
-                <button onClick={() => setpage((prev) => prev + 1)} className="gap-3 mr-2">
+                <button disabled={commentLoading} onClick={() => setpage((prev) => prev + 1)} className="gap-3 mr-2">
                   Next
                 </button>
               )}
               <button>
                 Showing {page} out of {blogComments.totalPages}{" "}
               </button>
-              <button onClick={() => setpage((prev) => prev - 1)}>Prev</button>
+              <button disable={commentLoading} disabled={page==1?true:false} onClick={() => setpage((prev) => prev - 1)}>Prev</button>
             </div>
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-[#dcd5c9] px-5 py-9 text-center">
