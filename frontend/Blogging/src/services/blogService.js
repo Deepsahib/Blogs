@@ -46,3 +46,8 @@ export const getBlogCommentService=async(id,page,limit)=>{
 const response=await api.get(`api/v1/comment/get-blog-comment/${id}?page=${page}&limit=${limit}`);
 return response.data
 }
+
+export const commentDeleteService=async(blogId)=>{
+const response=await api.delete(`api/v1/comment/deleteComment/${blogId}`);
+return response.data
+}

@@ -33,3 +33,12 @@ const hasNextPage = page < totalPages;
     currentPage:page
   };
 };
+
+export const deleteUserCommentService=async(commentId,userId)=>{
+   const isUserComment=await Comment.findOne({commentId,userId});
+   if(isUserComment){
+    const deleted=await Comment.deleteOne({commentId,userId});
+      return true;
+  }
+  return false;
+}

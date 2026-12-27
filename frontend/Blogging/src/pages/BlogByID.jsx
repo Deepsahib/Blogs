@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { commentBlogService, getBlogById, getBlogCommentService } from "../services/blogService.js";
+import { commentBlogService, commentDeleteService, getBlogById, getBlogCommentService } from "../services/blogService.js";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 
@@ -16,7 +16,7 @@ const BlogByID = () => {
     currentPage: 1,
   });
   const [page, setpage] = useState(1);
-  const [commentLoading, setcommentLoading] = useState(false)
+  const [commentLoading, setcommentLoading] = useState(false);
 
   const { id } = useParams();
 
@@ -68,16 +68,21 @@ const BlogByID = () => {
   }
 
   async function getBlogComment() {
-    setcommentLoading(true)
-  try {   
+    setcommentLoading(true);
+    try {
       const getBlogComment = await getBlogCommentService(id, page, 10);
-    setblogComments(getBlogComment.data);
-  } catch (error) {
-    
+      setblogComments(getBlogComment.data);
+    } catch (error) {
+    } finally {
+      setcommentLoading(false);
+    }
   }
-  finally{
-setcommentLoading(false);
-  }
+  async function handleCommentDelete(blog){
+   const commentDelete=await commentDeleteService(blog._id);
+   console.log("comment delete",commentDelete);
+   if(commentDelete.success){
+    toast.success(commentDelete.message)
+   }
   }
 
   return (
@@ -115,7 +120,7 @@ setcommentLoading(false);
                   Join the conversation
                 </h2>
                 <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-[#eeeae2] px-2 py-1 text-xs font-semibold text-[#746b5c]">
-                  {/* {blogComments.comments.length} */}
+                  {blogComments.totalDocuments}
                 </span>
               </div>
             </div>
@@ -157,10 +162,11 @@ setcommentLoading(false);
                 const initial = userName.charAt(0).toUpperCase();
 
                 return (
-                  <div key={index} className="flex gap-4 py-5">
+                  <div key={a._id} className="flex gap-4 py-5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7e1d5] text-xs font-bold text-[#45433c]">
                       {initial}
                     </div>
+                    <button onClick={()=>{handleCommentDelete(a)}}>Delete</button>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#292823]">{userName}</p>
                       <p className="mt-1 break-words text-sm leading-6 text-[#5f5b54]">{a.text}</p>
@@ -176,7 +182,9 @@ setcommentLoading(false);
               <button>
                 Showing {page} out of {blogComments.totalPages}{" "}
               </button>
-              <button disable={commentLoading} disabled={page==1?true:false} onClick={() => setpage((prev) => prev - 1)}>Prev</button>
+              <button disabled={commentLoading || page === 1} onClick={() => setpage((prev) => prev - 1)}>
+                Prev
+              </button>
             </div>
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-[#dcd5c9] px-5 py-9 text-center">

@@ -1,5 +1,5 @@
 import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
-import { getUserCommentsServcice, userCommentService } from "./comments.service.js";
+import { deleteUserCommentService, getUserCommentsServcice, userCommentService } from "./comments.service.js";
 
 export const userComment = async (req, res) => {
   try {
@@ -29,3 +29,17 @@ export const getBlogComments = async (req, res) => {
     return errorMessage(res, 401, false, error.message, "There has been error occured fetching comments");
   }
 };
+
+export const deleteUserComment=async(req,res)=>{
+  try {
+    const {user}=req;
+  const {commentId}=req.params;
+  const deleteComment=await deleteUserCommentService(commentId,user);
+  if(deleteComment){
+    return successMessage(res,200,true,deleteComment,"Successfully deleted comment")
+  }
+  } catch (error) {
+    return errorMessage(res,404,false,error.message,"Error deleting your comment")
+  }
+  
+}

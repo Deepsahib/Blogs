@@ -21,7 +21,7 @@ export const createBlog = async (req, res) => {
     const file = req.file;
 
     const imagekitImageUrl = await uploadToImagekit(file);
-
+     console.log("came here")
     const create = await createBlogService({
       title,
       description,
