@@ -34,7 +34,7 @@ export const deleteUserComment = async (req, res) => {
   try {
     const { user } = req;
     const { commentID } = req.params;
-    const deleteComment = await deleteUserCommentService(commentId, user);
+    const deleteComment = await deleteUserCommentService(commentID, user);
     if (deleteComment) {
       return successMessage(res, 200, true, deleteComment, "Successfully deleted comment");
     }
