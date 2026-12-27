@@ -6,9 +6,8 @@ import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 const Login = () => {
+  const user = useAuth();
 
-   const user=useAuth();
-  
   const navigate = useNavigate();
 
   const [data, setdata] = useState({
@@ -35,17 +34,16 @@ const Login = () => {
       e.preventDefault();
 
       const response = await loginUserService(data);
-      console.log("response is ",response);
+      console.log("response is ", response);
       if (response.data.success == true) {
         toast.success(response.data.message);
-        user.setUser({userName:response.data.data.user.name,isLoggedIn:true,userId:response.data.data.user.id});
-        
+        setUser({ userName: response.data.userName, isLoggedIn: true, userId: response.data.id });
       }
-      console.log("response from the login api is ",response);
+      console.log("response from the login api is ", response);
       localStorage.setItem("token", response.data.data.accessToken);
       navigate("/");
     } catch (error) {
-      console.log(error.response.data)
+      console.log(error.response.data);
       toast.error(error?.response?.data?.error || "Something went wrong");
     }
   }
@@ -162,7 +160,7 @@ const Login = () => {
               </button>
               {errors.password && <p className="mt-2 text-xs text-red-500">{errors.password}</p>}
             </div>
-            <h1 onClick={()=>navigate("/forgot-password")}>Forgot password</h1>
+            <h1 onClick={() => navigate("/forgot-password")}>Forgot password</h1>
 
             {/* Sign In Button */}
             <button
@@ -196,7 +194,6 @@ const Login = () => {
           </div>
         </div>
       </main>
-      
       {/* Footer */}
       <footer className="py-6 text-center">
         <p className="text-xs text-[#a1a1a6]">© 2026 Studio. All rights reserved.</p>

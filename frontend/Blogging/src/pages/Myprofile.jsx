@@ -9,7 +9,7 @@ const Myprofile = () => {
   const [loading, setLoading] = useState(true);
 
   const value = useAuth();
-  console.log("value is ", value);
+  
 
   const getMyprofile = async () => {
     try {
