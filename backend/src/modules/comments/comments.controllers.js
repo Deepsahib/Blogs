@@ -1,4 +1,4 @@
-import { errorMessage, successMessage } from "../../config/responsehandlers/errorhandler.js";
+import { errorMessage, NotFound, successMessage } from "../../config/responsehandlers/errorhandler.js";
 import { deleteUserCommentService, getUserCommentsServcice, userCommentService } from "./comments.service.js";
 
 export const userComment = async (req, res) => {
@@ -30,16 +30,18 @@ export const getBlogComments = async (req, res) => {
   }
 };
 
-export const deleteUserComment=async(req,res)=>{
+export const deleteUserComment = async (req, res) => {
   try {
-    const {user}=req;
-  const {commentId}=req.params;
-  const deleteComment=await deleteUserCommentService(commentId,user);
-  if(deleteComment){
-    return successMessage(res,200,true,deleteComment,"Successfully deleted comment")
-  }
+    const { user } = req;
+    const { commentID } = req.params;
+    const deleteComment = await deleteUserCommentService(commentId, user);
+    if (deleteComment) {
+      return successMessage(res, 200, true, deleteComment, "Successfully deleted comment");
+    }
+    if (!deleteComment) {
+      return NotFound(res, 404);
+    }
   } catch (error) {
-    return errorMessage(res,404,false,error.message,"Error deleting your comment")
+    return errorMessage(res, 404, false, error.message, "Error deleting your comment");
   }
-  
-}
+};
