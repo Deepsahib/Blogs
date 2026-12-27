@@ -8,10 +8,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 const Login = () => {
 
    const user=useAuth();
-   console.log("value is ",user);
-   
-
-
+  
   const navigate = useNavigate();
 
   const [data, setdata] = useState({
@@ -41,7 +38,7 @@ const Login = () => {
       console.log("response is ",response);
       if (response.data.success == true) {
         toast.success(response.data.message);
-        user.setUser({userName:response.data.data.name,isLoggedIn:true});
+        user.setUser({userName:response.data.data.user.name,isLoggedIn:true,userId:response.data.data.user.id});
         
       }
       console.log("response from the login api is ",response);

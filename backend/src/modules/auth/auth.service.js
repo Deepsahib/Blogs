@@ -31,6 +31,7 @@ export const loginUserService = async (body) => {
   const { email, password } = body;
 
   const isExistingUser = await User.findOne({ email });
+  console.log("is existing",isExistingUser);
 
   if (!isExistingUser) {
     throw new Error("User has not been registered with us");
@@ -48,6 +49,7 @@ export const loginUserService = async (body) => {
     user: {
       name: isExistingUser.userName,
       email: isExistingUser.email,
+      id:isExistingUser._id
     },
     token: token,
     refreshToken,

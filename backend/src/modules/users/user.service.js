@@ -10,6 +10,7 @@ export const getMyProfileService=(id)=>{
 export const getMeService=async(id)=>{
 const response=await User.findOne({_id:id});
  if(response){
-    return true;
+    return response;
  }
+ return false;
 }

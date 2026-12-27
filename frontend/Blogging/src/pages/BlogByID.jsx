@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { commentBlogService, commentDeleteService, getBlogById, getBlogCommentService } from "../services/blogService.js";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const BlogByID = () => {
   const [data, setdata] = useState(null);
@@ -19,6 +20,9 @@ const BlogByID = () => {
   const [commentLoading, setcommentLoading] = useState(false);
 
   const { id } = useParams();
+  const user=useAuth();
+  console.log("user is also for checking",user);
+  console.log("userId for cheking ",user.user.data._id)
 
   async function getBlogsById() {
     try {
@@ -79,7 +83,6 @@ const BlogByID = () => {
   }
   async function handleCommentDelete(blog){
    const commentDelete=await commentDeleteService(blog._id);
-   console.log("comment delete",commentDelete);
    if(commentDelete.success){
     toast.success(commentDelete.message)
    }
@@ -154,7 +157,7 @@ const BlogByID = () => {
               </button>
             </form>
           )}
-
+       
           {blogComments.comments && blogComments.comments.length > 0 ? (
             <div className="mt-6 divide-y divide-[#e9e5dc]">
               {blogComments.comments.map((a, index) => {
@@ -166,7 +169,7 @@ const BlogByID = () => {
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7e1d5] text-xs font-bold text-[#45433c]">
                       {initial}
                     </div>
-                    <button onClick={()=>{handleCommentDelete(a)}}>Delete</button>
+              {user.data.id==blogComments.comments.userId._id?<button></button>:""}
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#292823]">{userName}</p>
                       <p className="mt-1 break-words text-sm leading-6 text-[#5f5b54]">{a.text}</p>

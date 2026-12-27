@@ -34,7 +34,8 @@ export const sendResestPasswordService = async (data, token) => {
 
 export const getMeService=async()=>{
   const response=await api.get("api/v1/user/getMe");
-  console.log("response is ",response);
+  return response.data
+ 
 }
 
 export const handleLogoutService=async()=>{

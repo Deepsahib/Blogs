@@ -9,8 +9,8 @@ export const AuthProvider=({children})=>{
 
    async function getMe(){
    const response=await getMeService();
-   console.log("response is ",response);
-   }
+    setUser(response)   
+}
 
    useEffect(() => {
     getMe(); 
