@@ -33,7 +33,10 @@ export const getBlogComments = async (req, res) => {
 export const deleteUserComment = async (req, res) => {
   try {
     const { user } = req;
+    console.log("came here ")
     const { commentID } = req.params;
+    console.log("commentId",commentID);
+    console.log("came here for testing");
     const deleteComment = await deleteUserCommentService(commentID, user);
     if (deleteComment) {
       return successMessage(res, 200, true, deleteComment, "Successfully deleted comment");

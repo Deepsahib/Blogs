@@ -81,10 +81,15 @@ const BlogByID = () => {
     }
   }
   async function handleCommentDelete(blog){
-   const commentDelete=await commentDeleteService(blog._id);
+  try {
+     const commentDelete=await commentDeleteService(blog._id);
    if(commentDelete.success){
     toast.success(commentDelete.message)
    }
+   getBlogComment();
+  } catch (error) {
+    toast.error(error.response)
+  }
   }
 
   return (
@@ -168,7 +173,7 @@ const BlogByID = () => {
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7e1d5] text-xs font-bold text-[#45433c]">
                       {initial}
                     </div>
-              {user.user.userId==a.userId._id?<button>Delete me please</button>:""}
+              {user.user.userId && user.user.userId==a.userId._id?<button onClick={()=>{handleCommentDelete(a)}}>Delete me please</button>:""}
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#292823]">{userName}</p>
                       <p className="mt-1 break-words text-sm leading-6 text-[#5f5b54]">{a.text}</p>

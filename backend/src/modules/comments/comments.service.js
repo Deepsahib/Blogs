@@ -35,7 +35,9 @@ const hasNextPage = page < totalPages;
 };
 
 export const deleteUserCommentService=async(commentId,userId)=>{
+  console.log("came here");
    const deletedComment=await Comment.findOneAndDelete({_id:commentId,userId});
+   console.log("deletecoment",deletedComment);
    if(deletedComment){
     return true;
    }
