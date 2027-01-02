@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   commentBlogService,
   commentDeleteService,
+  editBlogCommentService,
   getBlogById,
   getBlogCommentService,
 } from "../services/blogService.js";
@@ -24,7 +25,11 @@ const BlogByID = () => {
   const [page, setpage] = useState(1);
   const [commentLoading, setcommentLoading] = useState(false);
   const [deletepopup, setdeletepopup] = useState(false);
-  const [blogId, setblogId] = useState('')
+  const [blogId, setblogId] = useState("");
+  const [isDeleted, setisDeleted] = useState(false);
+  const [editComment, seteditComment] = useState("");
+  const [editInput, seteditInput] = useState("");
+  const [isEdited, setisEdited] = useState(false);
 
   const { id } = useParams();
   const user = useAuth();
@@ -79,7 +84,7 @@ const BlogByID = () => {
   async function getBlogComment() {
     setcommentLoading(true);
     try {
-      const getBlogComment = await getBlogCommentService(id, page, 10);
+      const getBlogComment = await getBlogCommentService(id, page, 1);
       setblogComments(getBlogComment.data);
     } catch (error) {
     } finally {
@@ -88,22 +93,48 @@ const BlogByID = () => {
   }
 
   function handleCommentDelete(blog) {
-     setdeletepopup(true);
-     setblogId(blog._id);
+    setdeletepopup(true);
+    setblogId(blog._id);
+  }
+
+  function handleEditComment(blog) {
+    seteditComment(true);
+    setblogId(blog._id);
   }
 
   async function handleDeleteYes() {
     try {
+      setisDeleted(true);
       const commentDelete = await commentDeleteService(blogId);
-      console.log("commentdelete",commentDelete);
+      console.log("commentdelete", commentDelete);
       if (commentDelete.success) {
         toast.success(commentDelete.message);
-        setdeletepopup(false)
+        setdeletepopup(false);
       }
-     
+      console.log("blogcomments are", blogComments);
+      if (blogComments.currentPage > 1 && blogComments.comments.length == 1) {
+        setpage((prev) => prev - 1);
+      }
       getBlogComment();
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response.data.message || "Something went Wrong");
+    } finally {
+      setisDeleted(false);
+    }
+  }
+
+  async function handleBlogEdit() {
+    try {
+      setisEdited(true);
+      const editBlogComment = await editBlogCommentService(blogId, editInput);
+      if (editBlogComment.success) {
+        toast.success(editBlogComment.message);
+        seteditComment(false);
+      }
+    } catch (error) {
+      toast.error(error.response.data);
+    } finally {
+      setisEdited(false);
     }
   }
 
@@ -115,9 +146,7 @@ const BlogByID = () => {
             {data.imageUrl ? (
               <img src={data.imageUrl} alt={data.title} className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full items-center justify-center text-sm text-[#8c8375]">
-                No image available
-              </div>
+              <div className="flex h-full items-center justify-center text-sm text-[#8c8375]">No image available</div>
             )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#292823]/10 to-transparent" />
           </div>
@@ -195,6 +224,7 @@ const BlogByID = () => {
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ddd5c7] bg-[#eeeae2] text-xs font-bold text-[#45433c]">
                       {initial}
                     </div>
+
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
                         <p className="text-sm font-semibold text-[#292823]">{userName}</p>
@@ -210,11 +240,23 @@ const BlogByID = () => {
                           </button>
                         ) : null}
                       </div>
+                      {user.user && user.user.userId == a.userId._id ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleEditComment(a);
+                          }}
+                          className="rounded-full px-2 py-1 text-xs font-semibold text-[#9b6257] transition hover:bg-[#f4ece8] hover:text-[#7c463b]"
+                        >
+                          Edit
+                        </button>
+                      ) : null}
                       <p className="mt-1 break-words text-sm leading-6 text-[#5f5b54]">{a.text}</p>
                     </div>
                   </div>
                 );
               })}
+
               {deletepopup && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#292823]/35 px-4 backdrop-blur-sm">
                   <div className="w-full max-w-sm rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-6 shadow-2xl">
@@ -231,17 +273,56 @@ const BlogByID = () => {
                         Cancel
                       </button>
                       <button
+                        disabled={isDeleted}
                         type="button"
                         className="rounded-xl bg-[#292823] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#45433c]"
                         onClick={handleDeleteYes}
                       >
-                        Delete
+                        {isDeleted ? "Deleting" : "Deleted"}
                       </button>
                     </div>
                   </div>
                 </div>
               )}
-              <nav aria-label="Comment pagination" className="mt-2 flex items-center justify-between border-t border-[#ebe7de] pt-5">
+              {editComment && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#292823]/35 px-4 backdrop-blur-sm">
+                  <div className="w-full max-w-sm rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-6 shadow-2xl">
+                    <h3 className="text-lg font-semibold text-[#292823]">Edit this comment?</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#746b5c]">This action cannot be undone.</p>
+                    <div className="mt-6 flex justify-end gap-2">
+                      <input
+                        type="text"
+                        value={editInput}
+                        onChange={(e) => {
+                          seteditInput(e.target.value);
+                        }}
+                        placeholder="Enter your new comment here"
+                      />
+                      <button
+                        type="button"
+                        className="rounded-xl border border-[#e3ded4] px-4 py-2.5 text-sm font-semibold text-[#746b5c] transition hover:bg-[#f7f5f0]"
+                        onClick={() => {
+                          seteditComment(false);
+                        }}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        disabled={isEdited}
+                        type="button"
+                        className="rounded-xl bg-[#292823] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#45433c]"
+                        onClick={handleBlogEdit}
+                      >
+                        {isEdited ? "Editing" : "Edit"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <nav
+                aria-label="Comment pagination"
+                className="mt-2 flex items-center justify-between border-t border-[#ebe7de] pt-5"
+              >
                 <button
                   type="button"
                   disabled={commentLoading || page === 1}
@@ -251,7 +332,8 @@ const BlogByID = () => {
                   ← Prev
                 </button>
                 <p className="text-xs font-medium text-[#9b9589]">
-                  Page <span className="text-[#292823]">{page}</span> of <span className="text-[#292823]">{blogComments.totalPages}</span>
+                  Page <span className="text-[#292823]">{page}</span> of{" "}
+                  <span className="text-[#292823]">{blogComments.totalPages}</span>
                 </p>
                 {blogComments.hasNextPage ? (
                   <button

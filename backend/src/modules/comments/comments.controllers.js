@@ -1,5 +1,10 @@
 import { errorMessage, NotFound, successMessage } from "../../config/responsehandlers/errorhandler.js";
-import { deleteUserCommentService, getUserCommentsServcice, userCommentService } from "./comments.service.js";
+import {
+  deleteUserCommentService,
+  editUserCommentService,
+  getUserCommentsServcice,
+  userCommentService,
+} from "./comments.service.js";
 
 export const userComment = async (req, res) => {
   try {
@@ -33,9 +38,9 @@ export const getBlogComments = async (req, res) => {
 export const deleteUserComment = async (req, res) => {
   try {
     const { user } = req;
-    console.log("came here ")
+    console.log("came here ");
     const { commentID } = req.params;
-    console.log("commentId",commentID);
+    console.log("commentId", commentID);
     console.log("came here for testing");
     const deleteComment = await deleteUserCommentService(commentID, user);
     if (deleteComment) {
@@ -46,5 +51,20 @@ export const deleteUserComment = async (req, res) => {
     }
   } catch (error) {
     return errorMessage(res, 404, false, error.message, "Error deleting your comment");
+  }
+};
+
+export const editUserComment = async (req, res) => {
+  try {
+    const { editcommentID } = req.params;
+    const { user } = req;
+    const { text } = req.body;
+    const editUserComment = await editUserCommentService(editcommentID, text);
+    if (editUserComment) {
+      return successMessage(res, 200, true, editUserComment, "Successfully Edited Comment");
+    }
+    return NotFound(res, 404);
+  } catch (error) {
+    return errorMessage(res, 400, false, error.message, "Error updating Comment");
   }
 };

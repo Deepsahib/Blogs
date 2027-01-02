@@ -51,3 +51,8 @@ export const commentDeleteService=async(commentId)=>{
 const response=await api.delete(`api/v1/comment/deleteComment/${commentId}`);
 return response.data
 }
+
+export const editBlogCommentService=async(editBlogId,text)=>{
+const response=await api.post(`api/v1/comment/editComment/${editBlogId}`,{text});
+return response.data;
+}
