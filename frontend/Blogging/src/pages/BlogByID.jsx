@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { commentBlogService, commentDeleteService, getBlogById, getBlogCommentService } from "../services/blogService.js";
+import {
+  commentBlogService,
+  commentDeleteService,
+  getBlogById,
+  getBlogCommentService,
+} from "../services/blogService.js";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -18,10 +23,11 @@ const BlogByID = () => {
   });
   const [page, setpage] = useState(1);
   const [commentLoading, setcommentLoading] = useState(false);
+  const [deletepopup, setdeletepopup] = useState(false);
+  const [blogId, setblogId] = useState('')
 
   const { id } = useParams();
-  const user=useAuth();
- 
+  const user = useAuth();
 
   async function getBlogsById() {
     try {
@@ -80,46 +86,62 @@ const BlogByID = () => {
       setcommentLoading(false);
     }
   }
-  async function handleCommentDelete(blog){
-  try {
-     const commentDelete=await commentDeleteService(blog._id);
-   if(commentDelete.success){
-    toast.success(commentDelete.message)
-   }
-   getBlogComment();
-  } catch (error) {
-    toast.error(error.response)
+
+  function handleCommentDelete(blog) {
+     setdeletepopup(true);
+     setblogId(blog._id);
   }
+
+  async function handleDeleteYes() {
+    try {
+      const commentDelete = await commentDeleteService(blogId);
+      console.log("commentdelete",commentDelete);
+      if (commentDelete.success) {
+        toast.success(commentDelete.message);
+        setdeletepopup(false)
+      }
+     
+      getBlogComment();
+    } catch (error) {
+      toast.error(error.response.data.message);
+    }
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f5f0] px-4 py-10 sm:px-6 sm:py-14">
-      <main className="mx-auto max-w-5xl">
+    <div className="min-h-screen bg-[#f7f5f0] px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+      <main className="mx-auto max-w-6xl">
         <article>
-          <div className="relative h-[240px] overflow-hidden rounded-[1.5rem] bg-[#eeeae2] shadow-[0_24px_70px_-45px_rgba(54,48,37,0.35)] sm:h-[380px] sm:rounded-[2rem] lg:h-[460px]">
-            <img src={data.imageUrl} alt={data.title} className="h-full w-full object-cover" />
+          <div className="relative aspect-[16/10] max-h-[520px] overflow-hidden rounded-[1.25rem] border border-[#e9e5dc] bg-[#eeeae2] shadow-[0_24px_70px_-45px_rgba(54,48,37,0.35)] sm:rounded-[1.75rem] lg:aspect-[16/7]">
+            {data.imageUrl ? (
+              <img src={data.imageUrl} alt={data.title} className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-[#8c8375]">
+                No image available
+              </div>
+            )}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#292823]/10 to-transparent" />
           </div>
 
-          <div className="mx-auto max-w-3xl px-1 pt-9 sm:pt-12">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#8c8375]">The Journal</p>
+          <div className="mx-auto max-w-3xl px-1 pt-8 sm:pt-12">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#8c8375]">The Journal</p>
             {data.category && (
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e0d6] bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-[#746b5c]">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e0d6] bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#746b5c]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9b8d76]" />
                 {data.category}
               </span>
             )}
-            <h1 className="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#24231f] sm:text-6xl">
+            <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#24231f] sm:text-5xl lg:text-6xl">
               {data.title}
             </h1>
             <div className="my-7 h-px w-14 bg-[#b8ad9a] sm:my-9" />
-            <p className="whitespace-pre-wrap break-words text-[17px] leading-[1.9] text-[#5f5b54] sm:text-lg sm:leading-[2]">
+            <p className="whitespace-pre-wrap break-words text-[17px] leading-[1.85] text-[#5f5b54] sm:text-lg sm:leading-[1.95]">
               {data.description}
             </p>
           </div>
         </article>
 
-        <section className="mx-auto mt-14 max-w-3xl border-t border-[#e5e0d6] pt-9 sm:mt-20 sm:pt-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mx-auto mt-14 max-w-3xl rounded-[1.25rem] border border-[#e9e5dc] bg-white/55 px-5 py-6 sm:mt-20 sm:px-8 sm:py-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c8375]">Reader notes</p>
               <div className="mt-2 flex items-center gap-2.5">
@@ -134,7 +156,7 @@ const BlogByID = () => {
             <button
               type="button"
               onClick={handleComments}
-              className="w-full shrink-0 rounded-full bg-[#292823] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#45433c] focus:outline-none focus:ring-4 focus:ring-[#e7e1d5] sm:w-auto"
+              className="w-full shrink-0 rounded-full bg-[#292823] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#45433c] focus:outline-none focus:ring-4 focus:ring-[#e7e1d5] sm:w-auto"
             >
               Share a thought
             </button>
@@ -143,7 +165,7 @@ const BlogByID = () => {
           {showcomments && (
             <form
               onSubmit={handleCommentSubmit}
-              className="mt-6 flex flex-col gap-3 border-t border-[#e9e5dc] pt-6 sm:flex-row"
+              className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-3 sm:flex-row"
             >
               <input
                 value={comment}
@@ -151,47 +173,99 @@ const BlogByID = () => {
                 onChange={handleCommentChange}
                 type="text"
                 placeholder="Share your thoughts..."
-                className="min-w-0 flex-1 rounded-full border border-[#e3ded4] bg-white/75 px-5 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#9b9589] focus:bg-white focus:ring-4 focus:ring-[#e7e1d5]"
+                className="min-w-0 flex-1 rounded-xl border border-transparent bg-transparent px-3 py-2.5 text-sm text-gray-900 outline-none transition placeholder:text-[#aaa49a] focus:border-[#ded7ca] focus:bg-white"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-[#292823] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#45433c] focus:outline-none focus:ring-4 focus:ring-[#e7e1d5]"
+                className="shrink-0 rounded-xl bg-[#292823] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#45433c] focus:outline-none focus:ring-4 focus:ring-[#e7e1d5]"
               >
                 Post comment
               </button>
             </form>
           )}
-      
+
           {blogComments.comments && blogComments.comments.length > 0 ? (
-            <div className="mt-6 divide-y divide-[#e9e5dc]">
-              {blogComments.comments.map((a, index) => {
+            <div className="mt-6">
+              {blogComments.comments.map((a) => {
                 const userName = a.userId?.userName || "Anonymous";
                 const initial = userName.charAt(0).toUpperCase();
 
                 return (
-                  <div key={a._id} className="flex gap-4 py-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7e1d5] text-xs font-bold text-[#45433c]">
+                  <div key={a._id} className="flex gap-3 border-t border-[#ebe7de] py-5 first:border-t-0 sm:gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ddd5c7] bg-[#eeeae2] text-xs font-bold text-[#45433c]">
                       {initial}
                     </div>
-              {user.user.userId && user.user.userId==a.userId._id?<button onClick={()=>{handleCommentDelete(a)}}>Delete me please</button>:""}
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#292823]">{userName}</p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="text-sm font-semibold text-[#292823]">{userName}</p>
+                        {user.user && user.user.userId == a.userId._id ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleCommentDelete(a);
+                            }}
+                            className="rounded-full px-2 py-1 text-xs font-semibold text-[#9b6257] transition hover:bg-[#f4ece8] hover:text-[#7c463b]"
+                          >
+                            Delete
+                          </button>
+                        ) : null}
+                      </div>
                       <p className="mt-1 break-words text-sm leading-6 text-[#5f5b54]">{a.text}</p>
                     </div>
                   </div>
                 );
               })}
-              {blogComments.hasNextPage && (
-                <button disabled={commentLoading} onClick={() => setpage((prev) => prev + 1)} className="gap-3 mr-2">
-                  Next
-                </button>
+              {deletepopup && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#292823]/35 px-4 backdrop-blur-sm">
+                  <div className="w-full max-w-sm rounded-2xl border border-[#e9e5dc] bg-[#fffefa] p-6 shadow-2xl">
+                    <h3 className="text-lg font-semibold text-[#292823]">Delete this comment?</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#746b5c]">This action cannot be undone.</p>
+                    <div className="mt-6 flex justify-end gap-2">
+                      <button
+                        type="button"
+                        className="rounded-xl border border-[#e3ded4] px-4 py-2.5 text-sm font-semibold text-[#746b5c] transition hover:bg-[#f7f5f0]"
+                        onClick={() => {
+                          setdeletepopup(false);
+                        }}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="rounded-xl bg-[#292823] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#45433c]"
+                        onClick={handleDeleteYes}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
               )}
-              <button>
-                Showing {page} out of {blogComments.totalPages}{" "}
-              </button>
-              <button disabled={commentLoading || page === 1} onClick={() => setpage((prev) => prev - 1)}>
-                Prev
-              </button>
+              <nav aria-label="Comment pagination" className="mt-2 flex items-center justify-between border-t border-[#ebe7de] pt-5">
+                <button
+                  type="button"
+                  disabled={commentLoading || page === 1}
+                  onClick={() => setpage((prev) => prev - 1)}
+                  className="rounded-full border border-[#e3ded4] bg-white/70 px-4 py-2 text-sm font-semibold text-[#746b5c] transition hover:border-[#cfc8ba] hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  ← Prev
+                </button>
+                <p className="text-xs font-medium text-[#9b9589]">
+                  Page <span className="text-[#292823]">{page}</span> of <span className="text-[#292823]">{blogComments.totalPages}</span>
+                </p>
+                {blogComments.hasNextPage ? (
+                  <button
+                    type="button"
+                    disabled={commentLoading}
+                    onClick={() => setpage((prev) => prev + 1)}
+                    className="rounded-full bg-[#292823] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#45433c] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Next →
+                  </button>
+                ) : (
+                  <span className="w-[76px]" aria-hidden="true" />
+                )}
+              </nav>
             </div>
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-[#dcd5c9] px-5 py-9 text-center">
